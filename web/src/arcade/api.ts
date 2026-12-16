@@ -34,6 +34,14 @@ export const arcadeApi = {
   createGame: (payload: GameCreate) => post<GameOut>("/games", payload),
   updateGame: (id: string, payload: GameUpdate) => patch<GameOut>(`/games/${id}`, payload),
 
+  createPack: (payload: Schemas["PackCreate"]) => post<PackOut>("/packs", payload),
+  updatePack: (id: string, payload: Schemas["PackUpdate"]) => patch<PackOut>(`/packs/${id}`, payload),
+  // Caspra core device API: take a game's mock reader offline or back online.
+  setReaderStatus: (deviceId: string, status: "active" | "inactive") =>
+    apiRequest<Schemas["DeviceOut"]>(`/admin/api/v1/devices/${deviceId}/status`, {
+      method: "POST",
+      body: JSON.stringify({ status }),
+    }),
   packs: (activeOnly = true) =>
     apiRequest<PackOut[]>(`${BASE}/packs${toQuery({ active_only: activeOnly })}`),
 
