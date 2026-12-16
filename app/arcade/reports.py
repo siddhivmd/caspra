@@ -32,7 +32,7 @@ from app.arcade.schemas import (
     HourStat,
     MethodStat,
     SalesDayRow,
-    SalesReportOut,
+    ArcadeSalesReportOut,
 )
 from app.arcade.service import (
     LOW_BALANCE_MINOR,
@@ -236,7 +236,7 @@ async def dashboard(db: AsyncSession, tenant_id: UUID, days: int) -> DashboardOu
 
 async def sales_report(
     db: AsyncSession, tenant_id: UUID, date_from: date, date_to: date
-) -> SalesReportOut:
+) -> ArcadeSalesReportOut:
     if date_to < date_from:
         raise ValidationError("date_to must be on or after date_from")
     if (date_to - date_from).days >= MAX_REPORT_DAYS:
@@ -275,7 +275,7 @@ async def sales_report(
         )
         day += timedelta(days=1)
 
-    return SalesReportOut(
+    return ArcadeSalesReportOut(
         currency=await ArcadeService().tenant_currency(db, tenant_id),
         date_from=date_from,
         date_to=date_to,
@@ -293,7 +293,7 @@ def _rupees(minor: int) -> str:
     return f"{minor / 100:.2f}"
 
 
-def sales_csv(report: SalesReportOut, kind: str) -> str:
+def sales_csv(report: ArcadeSalesReportOut, kind: str) -> str:
     """CSV for spreadsheets: amounts in major units (e.g. rupees), two decimals."""
     buffer = io.StringIO()
     writer = csv.writer(buffer)

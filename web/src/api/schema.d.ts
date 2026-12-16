@@ -1498,6 +1498,306 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/api/v1/arcade/games": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Games
+         * @description All games on the floor, with today's play count and reader status.
+         */
+        get: operations["list_games_admin_api_v1_arcade_games_get"];
+        put?: never;
+        /**
+         * Create Game
+         * @description Add a game. A mock reader device with its own HMAC secret is created for it.
+         */
+        post: operations["create_game_admin_api_v1_arcade_games_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/api/v1/arcade/games/{game_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Game */
+        patch: operations["update_game_admin_api_v1_arcade_games__game_id__patch"];
+        trace?: never;
+    };
+    "/admin/api/v1/arcade/packs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Packs */
+        get: operations["list_packs_admin_api_v1_arcade_packs_get"];
+        put?: never;
+        /** Create Pack */
+        post: operations["create_pack_admin_api_v1_arcade_packs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/api/v1/arcade/packs/{pack_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Pack */
+        patch: operations["update_pack_admin_api_v1_arcade_packs__pack_id__patch"];
+        trace?: never;
+    };
+    "/admin/api/v1/arcade/guests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search Guests */
+        get: operations["search_guests_admin_api_v1_arcade_guests_get"];
+        put?: never;
+        /**
+         * Create Guest
+         * @description Register a guest: Caspra customer + credit wallet + (optionally) a QR wristband.
+         */
+        post: operations["create_guest_admin_api_v1_arcade_guests_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/api/v1/arcade/guests/{customer_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Guest */
+        get: operations["get_guest_admin_api_v1_arcade_guests__customer_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Guest */
+        patch: operations["update_guest_admin_api_v1_arcade_guests__customer_id__patch"];
+        trace?: never;
+    };
+    "/admin/api/v1/arcade/guests/{customer_id}/wristbands": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Issue Wristband
+         * @description Issue a new QR wristband, by default marking the guest's old band as lost.
+         */
+        post: operations["issue_wristband_admin_api_v1_arcade_guests__customer_id__wristbands_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/api/v1/arcade/recharges": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Recharges */
+        get: operations["list_recharges_admin_api_v1_arcade_recharges_get"];
+        put?: never;
+        /**
+         * Create Recharge
+         * @description Sell credit. Cash and card settle at once; UPI waits for mock confirmation.
+         */
+        post: operations["create_recharge_admin_api_v1_arcade_recharges_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/api/v1/arcade/recharges/{recharge_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Recharge */
+        get: operations["get_recharge_admin_api_v1_arcade_recharges__recharge_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/api/v1/arcade/recharges/{recharge_id}/mock-mark-paid": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Mock Mark Paid
+         * @description MOCK: confirm a pending UPI payment (stands in for a payment gateway callback).
+         */
+        post: operations["mock_mark_paid_admin_api_v1_arcade_recharges__recharge_id__mock_mark_paid_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/api/v1/arcade/recharges/{recharge_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel Recharge */
+        post: operations["cancel_recharge_admin_api_v1_arcade_recharges__recharge_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/api/v1/arcade/simulate/play": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Simulate Play
+         * @description MOCK reader scan: signs a Device API charge server-side for the game's reader.
+         *
+         *     Returns 200 for both outcomes; ``status`` is ``started`` or ``declined``.
+         */
+        post: operations["simulate_play_admin_api_v1_arcade_simulate_play_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/api/v1/arcade/plays": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Plays */
+        get: operations["list_plays_admin_api_v1_arcade_plays_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/api/v1/arcade/reports/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Dashboard */
+        get: operations["dashboard_admin_api_v1_arcade_reports_dashboard_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/api/v1/arcade/reports/sales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sales Report */
+        get: operations["sales_report_admin_api_v1_arcade_reports_sales_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/api/v1/arcade/reports/sales.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sales Report Csv */
+        get: operations["sales_report_csv_admin_api_v1_arcade_reports_sales_csv_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/device/api/v1/auth/handshake": {
         parameters: {
             query?: never;
@@ -3151,6 +3451,35 @@ export interface components {
              */
             api_key_id: string;
         };
+        /** ArcadeSalesReportOut */
+        ArcadeSalesReportOut: {
+            /** Currency */
+            currency: string;
+            /**
+             * Date From
+             * Format: date
+             */
+            date_from: string;
+            /**
+             * Date To
+             * Format: date
+             */
+            date_to: string;
+            /** Days */
+            days: components["schemas"]["SalesDayRow"][];
+            /** Games */
+            games: components["schemas"]["GameStat"][];
+            /** Payment Methods */
+            payment_methods: components["schemas"]["MethodStat"][];
+            /** Total Paid Minor */
+            total_paid_minor: number;
+            /** Total Bonus Minor */
+            total_bonus_minor: number;
+            /** Total Play Value Minor */
+            total_play_value_minor: number;
+            /** Total Plays */
+            total_plays: number;
+        };
         /** AuditLogOut */
         AuditLogOut: {
             /**
@@ -3420,6 +3749,20 @@ export interface components {
             phone?: string | null;
             status?: components["schemas"]["CustomerStatus"] | null;
         };
+        /** DailyPoint */
+        DailyPoint: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Recharge Minor */
+            recharge_minor: number;
+            /** Play Minor */
+            play_minor: number;
+            /** Plays */
+            plays: number;
+        };
         /** DailyReportOut */
         DailyReportOut: {
             /** Currency */
@@ -3441,6 +3784,55 @@ export interface components {
             /** Total Debit Minor */
             total_debit_minor: number;
         };
+        /** DashboardOut */
+        DashboardOut: {
+            /** Currency */
+            currency: string;
+            /** Timezone */
+            timezone: string;
+            /** Days */
+            days: number;
+            today: components["schemas"]["DayTotals"];
+            yesterday: components["schemas"]["DayTotals"];
+            /** Daily */
+            daily: components["schemas"]["DailyPoint"][];
+            /** Top Games */
+            top_games: components["schemas"]["GameStat"][];
+            /** Busiest Hours */
+            busiest_hours: components["schemas"]["HourStat"][];
+            /** Payment Methods */
+            payment_methods: components["schemas"]["MethodStat"][];
+            /** Low Balance Wristbands */
+            low_balance_wristbands: number;
+            /** Blocked Wristbands */
+            blocked_wristbands: number;
+            /** Outstanding Balance Minor */
+            outstanding_balance_minor: number;
+        };
+        /** DayTotals */
+        DayTotals: {
+            /** Recharge Revenue Minor */
+            recharge_revenue_minor: number;
+            /** Recharge Count */
+            recharge_count: number;
+            /** Bonus Issued Minor */
+            bonus_issued_minor: number;
+            /** Plays Count */
+            plays_count: number;
+            /** Play Value Minor */
+            play_value_minor: number;
+            /** Declined Plays */
+            declined_plays: number;
+            /** Active Wristbands */
+            active_wristbands: number;
+            /** New Guests */
+            new_guests: number;
+        };
+        /**
+         * DeclineReason
+         * @enum {string}
+         */
+        DeclineReason: "insufficient_funds" | "card_blocked" | "card_unknown" | "card_unassigned" | "game_disabled" | "reader_offline";
         /** DeviceCaptureRequest */
         DeviceCaptureRequest: {
             /**
@@ -4083,6 +4475,212 @@ export interface components {
             /** Error */
             error?: string | null;
         };
+        /**
+         * GameCategory
+         * @enum {string}
+         */
+        GameCategory: "racing" | "shooting" | "sports" | "redemption" | "kiddie" | "vr" | "classic";
+        /** GameCreate */
+        GameCreate: {
+            /** Name */
+            name: string;
+            category: components["schemas"]["GameCategory"];
+            /** Price Minor */
+            price_minor: number;
+            /** Image Url */
+            image_url?: string | null;
+            /** Description */
+            description?: string | null;
+            /**
+             * Enabled
+             * @default true
+             */
+            enabled: boolean;
+            /**
+             * Sort Order
+             * @default 0
+             */
+            sort_order: number;
+        };
+        /** GameOut */
+        GameOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            category: components["schemas"]["GameCategory"];
+            /** Price Minor */
+            price_minor: number;
+            /** Currency */
+            currency: string;
+            /** Device Id */
+            device_id: string | null;
+            /** Reader Name */
+            reader_name: string | null;
+            /** Reader Status */
+            reader_status: string | null;
+            /** Image Url */
+            image_url: string | null;
+            /** Description */
+            description: string | null;
+            /** Enabled */
+            enabled: boolean;
+            /** Sort Order */
+            sort_order: number;
+            /** Plays Today */
+            plays_today: number;
+        };
+        /** GameStat */
+        GameStat: {
+            /**
+             * Game Id
+             * Format: uuid
+             */
+            game_id: string;
+            /** Name */
+            name: string;
+            /** Category */
+            category: string;
+            /** Plays */
+            plays: number;
+            /** Value Minor */
+            value_minor: number;
+        };
+        /** GameUpdate */
+        GameUpdate: {
+            /** Name */
+            name?: string | null;
+            category?: components["schemas"]["GameCategory"] | null;
+            /** Price Minor */
+            price_minor?: number | null;
+            /** Image Url */
+            image_url?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Enabled */
+            enabled?: boolean | null;
+            /** Sort Order */
+            sort_order?: number | null;
+        };
+        /** GuestCreate */
+        GuestCreate: {
+            /** Full Name */
+            full_name: string;
+            /** Phone */
+            phone: string;
+            /** Email */
+            email?: string | null;
+            /** Child Name */
+            child_name?: string | null;
+            /** Notes */
+            notes?: string | null;
+            /**
+             * Issue Wristband
+             * @default true
+             */
+            issue_wristband: boolean;
+        };
+        /** GuestDetailOut */
+        GuestDetailOut: {
+            /**
+             * Customer Id
+             * Format: uuid
+             */
+            customer_id: string;
+            /** Full Name */
+            full_name: string | null;
+            /** Phone */
+            phone: string | null;
+            /** Email */
+            email: string | null;
+            /** Child Name */
+            child_name: string | null;
+            /** Status */
+            status: string;
+            /** Wallet Id */
+            wallet_id: string | null;
+            /** Balance Minor */
+            balance_minor: number;
+            /** Currency */
+            currency: string;
+            wristband: components["schemas"]["WristbandOut"] | null;
+            /** Low Balance */
+            low_balance: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Notes */
+            notes: string | null;
+            /** Wristbands */
+            wristbands: components["schemas"]["WristbandOut"][];
+            /** Total Recharged Minor */
+            total_recharged_minor: number;
+            /** Total Bonus Minor */
+            total_bonus_minor: number;
+            /** Total Played Minor */
+            total_played_minor: number;
+            /** Plays Count */
+            plays_count: number;
+            /** Last Visit At */
+            last_visit_at: string | null;
+        };
+        /** GuestListOut */
+        GuestListOut: {
+            /** Items */
+            items: components["schemas"]["GuestSummaryOut"][];
+            /** Total */
+            total: number;
+        };
+        /** GuestSummaryOut */
+        GuestSummaryOut: {
+            /**
+             * Customer Id
+             * Format: uuid
+             */
+            customer_id: string;
+            /** Full Name */
+            full_name: string | null;
+            /** Phone */
+            phone: string | null;
+            /** Email */
+            email: string | null;
+            /** Child Name */
+            child_name: string | null;
+            /** Status */
+            status: string;
+            /** Wallet Id */
+            wallet_id: string | null;
+            /** Balance Minor */
+            balance_minor: number;
+            /** Currency */
+            currency: string;
+            wristband: components["schemas"]["WristbandOut"] | null;
+            /** Low Balance */
+            low_balance: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** GuestUpdate */
+        GuestUpdate: {
+            /** Full Name */
+            full_name?: string | null;
+            /** Phone */
+            phone?: string | null;
+            /** Email */
+            email?: string | null;
+            /** Child Name */
+            child_name?: string | null;
+            /** Notes */
+            notes?: string | null;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -4129,6 +4727,13 @@ export interface components {
          * @enum {string}
          */
         HoldStatus: "preauth" | "captured" | "voided" | "expired";
+        /** HourStat */
+        HourStat: {
+            /** Hour */
+            hour: number;
+            /** Plays */
+            plays: number;
+        };
         /** KioskCreate */
         KioskCreate: {
             /** Name */
@@ -4345,6 +4950,14 @@ export interface components {
             status: string;
             /** Role Id */
             role_id?: string | null;
+        };
+        /** MethodStat */
+        MethodStat: {
+            method: components["schemas"]["PaymentMethod"];
+            /** Amount Minor */
+            amount_minor: number;
+            /** Count */
+            count: number;
         };
         /**
          * MqttInfoOut
@@ -4699,6 +5312,70 @@ export interface components {
             default_currency?: string | null;
             status?: components["schemas"]["OrgStatus"] | null;
         };
+        /** PackCreate */
+        PackCreate: {
+            /** Name */
+            name: string;
+            /** Price Minor */
+            price_minor: number;
+            /**
+             * Bonus Minor
+             * @default 0
+             */
+            bonus_minor: number;
+            /**
+             * Active
+             * @default true
+             */
+            active: boolean;
+            /**
+             * Highlight
+             * @default false
+             */
+            highlight: boolean;
+            /**
+             * Sort Order
+             * @default 0
+             */
+            sort_order: number;
+        };
+        /** PackOut */
+        PackOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Price Minor */
+            price_minor: number;
+            /** Bonus Minor */
+            bonus_minor: number;
+            /** Currency */
+            currency: string;
+            /** Active */
+            active: boolean;
+            /** Highlight */
+            highlight: boolean;
+            /** Sort Order */
+            sort_order: number;
+        };
+        /** PackUpdate */
+        PackUpdate: {
+            /** Name */
+            name?: string | null;
+            /** Price Minor */
+            price_minor?: number | null;
+            /** Bonus Minor */
+            bonus_minor?: number | null;
+            /** Active */
+            active?: boolean | null;
+            /** Highlight */
+            highlight?: boolean | null;
+            /** Sort Order */
+            sort_order?: number | null;
+        };
         /** PaginatedApiKeyOut */
         PaginatedApiKeyOut: {
             /** Page */
@@ -4964,6 +5641,11 @@ export interface components {
             items: components["schemas"]["WebhookOut"][];
         };
         /**
+         * PaymentMethod
+         * @enum {string}
+         */
+        PaymentMethod: "cash" | "card" | "upi";
+        /**
          * PaymentMethodCode
          * @enum {string}
          */
@@ -4999,6 +5681,108 @@ export interface components {
              */
             server_time: string;
         };
+        /** PlayListOut */
+        PlayListOut: {
+            /** Items */
+            items: components["schemas"]["PlayOut"][];
+        };
+        /** PlayOut */
+        PlayOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Game Id
+             * Format: uuid
+             */
+            game_id: string;
+            /** Game Name */
+            game_name: string;
+            /** Game Category */
+            game_category: string;
+            /** Card Uid */
+            card_uid: string;
+            /** Customer Id */
+            customer_id: string | null;
+            /** Customer Name */
+            customer_name: string | null;
+            /** Child Name */
+            child_name: string | null;
+            /** Amount Minor */
+            amount_minor: number;
+            /** Currency */
+            currency: string;
+            status: components["schemas"]["PlayStatus"];
+            decline_reason: components["schemas"]["DeclineReason"] | null;
+            /** Balance After Minor */
+            balance_after_minor: number | null;
+            /** Transaction Id */
+            transaction_id: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** PlayRequest */
+        PlayRequest: {
+            /**
+             * Game Id
+             * Format: uuid
+             */
+            game_id: string;
+            /** Card Uid */
+            card_uid: string;
+        };
+        /** PlayResultOut */
+        PlayResultOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Game Id
+             * Format: uuid
+             */
+            game_id: string;
+            /** Game Name */
+            game_name: string;
+            /** Game Category */
+            game_category: string;
+            /** Card Uid */
+            card_uid: string;
+            /** Customer Id */
+            customer_id: string | null;
+            /** Customer Name */
+            customer_name: string | null;
+            /** Child Name */
+            child_name: string | null;
+            /** Amount Minor */
+            amount_minor: number;
+            /** Currency */
+            currency: string;
+            status: components["schemas"]["PlayStatus"];
+            decline_reason: components["schemas"]["DeclineReason"] | null;
+            /** Balance After Minor */
+            balance_after_minor: number | null;
+            /** Transaction Id */
+            transaction_id: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Message */
+            message: string;
+        };
+        /**
+         * PlayStatus
+         * @enum {string}
+         */
+        PlayStatus: "started" | "declined";
         /** ProductCategoryOut */
         ProductCategoryOut: {
             /**
@@ -5337,6 +6121,85 @@ export interface components {
             /** Active */
             active?: boolean | null;
         };
+        /** RechargeCreate */
+        RechargeCreate: {
+            /**
+             * Customer Id
+             * Format: uuid
+             */
+            customer_id: string;
+            payment_method: components["schemas"]["PaymentMethod"];
+            /** Pack Id */
+            pack_id?: string | null;
+            /**
+             * Amount Minor
+             * @description Custom amount
+             */
+            amount_minor?: number | null;
+        };
+        /** RechargeListOut */
+        RechargeListOut: {
+            /** Items */
+            items: components["schemas"]["RechargeOut"][];
+        };
+        /** RechargeOut */
+        RechargeOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Receipt No */
+            receipt_no: string;
+            /**
+             * Customer Id
+             * Format: uuid
+             */
+            customer_id: string;
+            /** Customer Name */
+            customer_name: string | null;
+            /** Child Name */
+            child_name: string | null;
+            /** Phone */
+            phone: string | null;
+            /** Card Uid */
+            card_uid: string | null;
+            /** Pack Name */
+            pack_name: string | null;
+            /** Paid Minor */
+            paid_minor: number;
+            /** Bonus Minor */
+            bonus_minor: number;
+            /** Total Credit Minor */
+            total_credit_minor: number;
+            /** Currency */
+            currency: string;
+            payment_method: components["schemas"]["PaymentMethod"];
+            status: components["schemas"]["RechargeStatus"];
+            /** Mock Upi Ref */
+            mock_upi_ref: string | null;
+            /**
+             * Mock Upi Payload
+             * @description MOCK UPI intent string to render as a QR. Not a real payee.
+             */
+            mock_upi_payload?: string | null;
+            /** Balance After Minor */
+            balance_after_minor: number | null;
+            /** Staff Name */
+            staff_name: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Paid At */
+            paid_at: string | null;
+        };
+        /**
+         * RechargeStatus
+         * @enum {string}
+         */
+        RechargeStatus: "pending" | "paid" | "cancelled";
         /** ReconciliationIssue */
         ReconciliationIssue: {
             /** Kind */
@@ -5431,6 +6294,30 @@ export interface components {
             rows: {
                 [key: string]: unknown;
             }[];
+        };
+        /** SalesDayRow */
+        SalesDayRow: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Cash Minor */
+            cash_minor: number;
+            /** Card Minor */
+            card_minor: number;
+            /** Upi Minor */
+            upi_minor: number;
+            /** Total Paid Minor */
+            total_paid_minor: number;
+            /** Bonus Minor */
+            bonus_minor: number;
+            /** Recharges */
+            recharges: number;
+            /** Plays */
+            plays: number;
+            /** Play Value Minor */
+            play_value_minor: number;
         };
         /** SalesReportOut */
         SalesReportOut: {
@@ -5949,6 +6836,32 @@ export interface components {
             events?: string[] | null;
             /** Active */
             active?: boolean | null;
+        };
+        /** WristbandIssueRequest */
+        WristbandIssueRequest: {
+            /**
+             * Block Existing
+             * @description Mark the guest's current active bands as lost (lost-band swap).
+             * @default true
+             */
+            block_existing: boolean;
+        };
+        /** WristbandOut */
+        WristbandOut: {
+            /**
+             * Card Id
+             * Format: uuid
+             */
+            card_id: string;
+            /** Uid */
+            uid: string;
+            /** Status */
+            status: string;
+            /**
+             * Issued At
+             * Format: date-time
+             */
+            issued_at: string;
         };
         /** WalletBalanceOut */
         app__schemas__customer__WalletBalanceOut: {
@@ -9092,6 +10005,683 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["NotificationReadAllResult"];
+                };
+            };
+        };
+    };
+    list_games_admin_api_v1_arcade_games_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GameOut"][];
+                };
+            };
+        };
+    };
+    create_game_admin_api_v1_arcade_games_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GameCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GameOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_game_admin_api_v1_arcade_games__game_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                game_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GameUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GameOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_packs_admin_api_v1_arcade_packs_get: {
+        parameters: {
+            query?: {
+                active_only?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_pack_admin_api_v1_arcade_packs_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PackCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_pack_admin_api_v1_arcade_packs__pack_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pack_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PackUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_guests_admin_api_v1_arcade_guests_get: {
+        parameters: {
+            query?: {
+                /** @description Name, phone, child or band id */
+                q?: string | null;
+                filter?: "all" | "low_balance" | "blocked";
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GuestListOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_guest_admin_api_v1_arcade_guests_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GuestCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GuestDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_guest_admin_api_v1_arcade_guests__customer_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                customer_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GuestDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_guest_admin_api_v1_arcade_guests__customer_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                customer_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GuestUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GuestDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    issue_wristband_admin_api_v1_arcade_guests__customer_id__wristbands_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                customer_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WristbandIssueRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GuestDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_recharges_admin_api_v1_arcade_recharges_get: {
+        parameters: {
+            query?: {
+                customer_id?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RechargeListOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_recharge_admin_api_v1_arcade_recharges_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RechargeCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RechargeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_recharge_admin_api_v1_arcade_recharges__recharge_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                recharge_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RechargeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    mock_mark_paid_admin_api_v1_arcade_recharges__recharge_id__mock_mark_paid_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                recharge_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RechargeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_recharge_admin_api_v1_arcade_recharges__recharge_id__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                recharge_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RechargeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    simulate_play_admin_api_v1_arcade_simulate_play_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlayRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlayResultOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_plays_admin_api_v1_arcade_plays_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                since?: string | null;
+                game_id?: string | null;
+                customer_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlayListOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    dashboard_admin_api_v1_arcade_reports_dashboard_get: {
+        parameters: {
+            query?: {
+                days?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashboardOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sales_report_admin_api_v1_arcade_reports_sales_get: {
+        parameters: {
+            query?: {
+                date_from?: string | null;
+                date_to?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ArcadeSalesReportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sales_report_csv_admin_api_v1_arcade_reports_sales_csv_get: {
+        parameters: {
+            query?: {
+                date_from?: string | null;
+                date_to?: string | null;
+                kind?: "daily" | "games";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

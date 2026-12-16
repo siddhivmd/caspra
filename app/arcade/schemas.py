@@ -314,7 +314,7 @@ class SalesDayRow(BaseModel):
     play_value_minor: int
 
 
-class SalesReportOut(BaseModel):
+class ArcadeSalesReportOut(BaseModel):
     currency: str
     date_from: date
     date_to: date

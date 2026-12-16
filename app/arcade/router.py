@@ -29,7 +29,7 @@ from app.arcade.schemas import (
     RechargeCreate,
     RechargeListOut,
     RechargeOut,
-    SalesReportOut,
+    ArcadeSalesReportOut,
     WristbandIssueRequest,
 )
 from app.arcade.service import ArcadeService, GuestFilter, venue_today
@@ -211,13 +211,13 @@ def _default_range(date_from: date | None, date_to: date | None) -> tuple[date, 
     return (date_from or end - timedelta(days=29)), end
 
 
-@router.get("/reports/sales", response_model=SalesReportOut)
+@router.get("/reports/sales", response_model=ArcadeSalesReportOut)
 async def sales_report(
     db: Db,
     user: Reporter,
     date_from: date | None = Query(None),
     date_to: date | None = Query(None),
-) -> SalesReportOut:
+) -> ArcadeSalesReportOut:
     start, end = _default_range(date_from, date_to)
     return await reports.sales_report(db, user.tenant_id, start, end)
 

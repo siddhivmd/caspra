@@ -4952,6 +4952,1206 @@
         ]
       }
     },
+    "/admin/api/v1/arcade/games": {
+      "get": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "List Games",
+        "description": "All games on the floor, with today's play count and reader status.",
+        "operationId": "list_games_admin_api_v1_arcade_games_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/GameOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Games Admin Api V1 Arcade Games Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "Create Game",
+        "description": "Add a game. A mock reader device with its own HMAC secret is created for it.",
+        "operationId": "create_game_admin_api_v1_arcade_games_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GameCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GameOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/admin/api/v1/arcade/games/{game_id}": {
+      "patch": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "Update Game",
+        "operationId": "update_game_admin_api_v1_arcade_games__game_id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "game_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Game Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GameUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GameOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/api/v1/arcade/packs": {
+      "get": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "List Packs",
+        "operationId": "list_packs_admin_api_v1_arcade_packs_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "active_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Active Only"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PackOut"
+                  },
+                  "title": "Response List Packs Admin Api V1 Arcade Packs Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "Create Pack",
+        "operationId": "create_pack_admin_api_v1_arcade_packs_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PackCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PackOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/api/v1/arcade/packs/{pack_id}": {
+      "patch": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "Update Pack",
+        "operationId": "update_pack_admin_api_v1_arcade_packs__pack_id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "pack_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Pack Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PackUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PackOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/api/v1/arcade/guests": {
+      "get": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "Search Guests",
+        "operationId": "search_guests_admin_api_v1_arcade_guests_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Name, phone, child or band id",
+              "title": "Q"
+            },
+            "description": "Name, phone, child or band id"
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "low_balance",
+                "blocked"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Filter"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 25,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuestListOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "Create Guest",
+        "description": "Register a guest: Caspra customer + credit wallet + (optionally) a QR wristband.",
+        "operationId": "create_guest_admin_api_v1_arcade_guests_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GuestCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuestDetailOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/api/v1/arcade/guests/{customer_id}": {
+      "get": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "Get Guest",
+        "operationId": "get_guest_admin_api_v1_arcade_guests__customer_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "customer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Customer Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuestDetailOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "Update Guest",
+        "operationId": "update_guest_admin_api_v1_arcade_guests__customer_id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "customer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Customer Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GuestUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuestDetailOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/api/v1/arcade/guests/{customer_id}/wristbands": {
+      "post": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "Issue Wristband",
+        "description": "Issue a new QR wristband, by default marking the guest's old band as lost.",
+        "operationId": "issue_wristband_admin_api_v1_arcade_guests__customer_id__wristbands_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "customer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Customer Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WristbandIssueRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuestDetailOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/api/v1/arcade/recharges": {
+      "get": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "List Recharges",
+        "operationId": "list_recharges_admin_api_v1_arcade_recharges_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "customer_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Customer Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 25,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RechargeListOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "Create Recharge",
+        "description": "Sell credit. Cash and card settle at once; UPI waits for mock confirmation.",
+        "operationId": "create_recharge_admin_api_v1_arcade_recharges_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RechargeCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RechargeOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/api/v1/arcade/recharges/{recharge_id}": {
+      "get": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "Get Recharge",
+        "operationId": "get_recharge_admin_api_v1_arcade_recharges__recharge_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "recharge_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Recharge Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RechargeOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/api/v1/arcade/recharges/{recharge_id}/mock-mark-paid": {
+      "post": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "Mock Mark Paid",
+        "description": "MOCK: confirm a pending UPI payment (stands in for a payment gateway callback).",
+        "operationId": "mock_mark_paid_admin_api_v1_arcade_recharges__recharge_id__mock_mark_paid_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "recharge_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Recharge Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RechargeOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/api/v1/arcade/recharges/{recharge_id}/cancel": {
+      "post": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "Cancel Recharge",
+        "operationId": "cancel_recharge_admin_api_v1_arcade_recharges__recharge_id__cancel_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "recharge_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Recharge Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RechargeOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/api/v1/arcade/simulate/play": {
+      "post": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "Simulate Play",
+        "description": "MOCK reader scan: signs a Device API charge server-side for the game's reader.\n\nReturns 200 for both outcomes; ``status`` is ``started`` or ``declined``.",
+        "operationId": "simulate_play_admin_api_v1_arcade_simulate_play_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlayRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayResultOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/admin/api/v1/arcade/plays": {
+      "get": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "List Plays",
+        "operationId": "list_plays_admin_api_v1_arcade_plays_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 30,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Since"
+            }
+          },
+          {
+            "name": "game_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Game Id"
+            }
+          },
+          {
+            "name": "customer_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Customer Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayListOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/api/v1/arcade/reports/dashboard": {
+      "get": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "Dashboard",
+        "operationId": "dashboard_admin_api_v1_arcade_reports_dashboard_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 90,
+              "minimum": 2,
+              "default": 7,
+              "title": "Days"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/api/v1/arcade/reports/sales": {
+      "get": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "Sales Report",
+        "operationId": "sales_report_admin_api_v1_arcade_reports_sales_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "date_from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date From"
+            }
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date To"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArcadeSalesReportOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/api/v1/arcade/reports/sales.csv": {
+      "get": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "Sales Report Csv",
+        "operationId": "sales_report_csv_admin_api_v1_arcade_reports_sales_csv_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "date_from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date From"
+            }
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date To"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "daily",
+                "games"
+              ],
+              "type": "string",
+              "default": "daily",
+              "title": "Kind"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/csv": {}
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/device/api/v1/auth/handshake": {
       "post": {
         "tags": [
@@ -12457,6 +13657,75 @@
         "title": "ApiKeyTestOut",
         "description": "Result of validating the presented API key."
       },
+      "ArcadeSalesReportOut": {
+        "properties": {
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "date_from": {
+            "type": "string",
+            "format": "date",
+            "title": "Date From"
+          },
+          "date_to": {
+            "type": "string",
+            "format": "date",
+            "title": "Date To"
+          },
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/SalesDayRow"
+            },
+            "type": "array",
+            "title": "Days"
+          },
+          "games": {
+            "items": {
+              "$ref": "#/components/schemas/GameStat"
+            },
+            "type": "array",
+            "title": "Games"
+          },
+          "payment_methods": {
+            "items": {
+              "$ref": "#/components/schemas/MethodStat"
+            },
+            "type": "array",
+            "title": "Payment Methods"
+          },
+          "total_paid_minor": {
+            "type": "integer",
+            "title": "Total Paid Minor"
+          },
+          "total_bonus_minor": {
+            "type": "integer",
+            "title": "Total Bonus Minor"
+          },
+          "total_play_value_minor": {
+            "type": "integer",
+            "title": "Total Play Value Minor"
+          },
+          "total_plays": {
+            "type": "integer",
+            "title": "Total Plays"
+          }
+        },
+        "type": "object",
+        "required": [
+          "currency",
+          "date_from",
+          "date_to",
+          "days",
+          "games",
+          "payment_methods",
+          "total_paid_minor",
+          "total_bonus_minor",
+          "total_play_value_minor",
+          "total_plays"
+        ],
+        "title": "ArcadeSalesReportOut"
+      },
       "AuditLogOut": {
         "properties": {
           "id": {
@@ -13237,6 +14506,35 @@
         "type": "object",
         "title": "CustomerUpdate"
       },
+      "DailyPoint": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "recharge_minor": {
+            "type": "integer",
+            "title": "Recharge Minor"
+          },
+          "play_minor": {
+            "type": "integer",
+            "title": "Play Minor"
+          },
+          "plays": {
+            "type": "integer",
+            "title": "Plays"
+          }
+        },
+        "type": "object",
+        "required": [
+          "day",
+          "recharge_minor",
+          "play_minor",
+          "plays"
+        ],
+        "title": "DailyPoint"
+      },
       "DailyReportOut": {
         "properties": {
           "currency": {
@@ -13292,6 +14590,144 @@
           "total_debit_minor"
         ],
         "title": "DailyReportRow"
+      },
+      "DashboardOut": {
+        "properties": {
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "timezone": {
+            "type": "string",
+            "title": "Timezone"
+          },
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          },
+          "today": {
+            "$ref": "#/components/schemas/DayTotals"
+          },
+          "yesterday": {
+            "$ref": "#/components/schemas/DayTotals"
+          },
+          "daily": {
+            "items": {
+              "$ref": "#/components/schemas/DailyPoint"
+            },
+            "type": "array",
+            "title": "Daily"
+          },
+          "top_games": {
+            "items": {
+              "$ref": "#/components/schemas/GameStat"
+            },
+            "type": "array",
+            "title": "Top Games"
+          },
+          "busiest_hours": {
+            "items": {
+              "$ref": "#/components/schemas/HourStat"
+            },
+            "type": "array",
+            "title": "Busiest Hours"
+          },
+          "payment_methods": {
+            "items": {
+              "$ref": "#/components/schemas/MethodStat"
+            },
+            "type": "array",
+            "title": "Payment Methods"
+          },
+          "low_balance_wristbands": {
+            "type": "integer",
+            "title": "Low Balance Wristbands"
+          },
+          "blocked_wristbands": {
+            "type": "integer",
+            "title": "Blocked Wristbands"
+          },
+          "outstanding_balance_minor": {
+            "type": "integer",
+            "title": "Outstanding Balance Minor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "currency",
+          "timezone",
+          "days",
+          "today",
+          "yesterday",
+          "daily",
+          "top_games",
+          "busiest_hours",
+          "payment_methods",
+          "low_balance_wristbands",
+          "blocked_wristbands",
+          "outstanding_balance_minor"
+        ],
+        "title": "DashboardOut"
+      },
+      "DayTotals": {
+        "properties": {
+          "recharge_revenue_minor": {
+            "type": "integer",
+            "title": "Recharge Revenue Minor"
+          },
+          "recharge_count": {
+            "type": "integer",
+            "title": "Recharge Count"
+          },
+          "bonus_issued_minor": {
+            "type": "integer",
+            "title": "Bonus Issued Minor"
+          },
+          "plays_count": {
+            "type": "integer",
+            "title": "Plays Count"
+          },
+          "play_value_minor": {
+            "type": "integer",
+            "title": "Play Value Minor"
+          },
+          "declined_plays": {
+            "type": "integer",
+            "title": "Declined Plays"
+          },
+          "active_wristbands": {
+            "type": "integer",
+            "title": "Active Wristbands"
+          },
+          "new_guests": {
+            "type": "integer",
+            "title": "New Guests"
+          }
+        },
+        "type": "object",
+        "required": [
+          "recharge_revenue_minor",
+          "recharge_count",
+          "bonus_issued_minor",
+          "plays_count",
+          "play_value_minor",
+          "declined_plays",
+          "active_wristbands",
+          "new_guests"
+        ],
+        "title": "DayTotals"
+      },
+      "DeclineReason": {
+        "type": "string",
+        "enum": [
+          "insufficient_funds",
+          "card_blocked",
+          "card_unknown",
+          "card_unassigned",
+          "game_disabled",
+          "reader_offline"
+        ],
+        "title": "DeclineReason"
       },
       "DeviceCaptureRequest": {
         "properties": {
@@ -14801,6 +16237,747 @@
         ],
         "title": "FirmwareUpdateStatusRequest"
       },
+      "GameCategory": {
+        "type": "string",
+        "enum": [
+          "racing",
+          "shooting",
+          "sports",
+          "redemption",
+          "kiddie",
+          "vr",
+          "classic"
+        ],
+        "title": "GameCategory"
+      },
+      "GameCreate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Name"
+          },
+          "category": {
+            "$ref": "#/components/schemas/GameCategory"
+          },
+          "price_minor": {
+            "type": "integer",
+            "maximum": 10000000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Price Minor"
+          },
+          "image_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Url"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled",
+            "default": true
+          },
+          "sort_order": {
+            "type": "integer",
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Sort Order",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "category",
+          "price_minor"
+        ],
+        "title": "GameCreate"
+      },
+      "GameOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "category": {
+            "$ref": "#/components/schemas/GameCategory"
+          },
+          "price_minor": {
+            "type": "integer",
+            "title": "Price Minor"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "device_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Id"
+          },
+          "reader_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reader Name"
+          },
+          "reader_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reader Status"
+          },
+          "image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Url"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "sort_order": {
+            "type": "integer",
+            "title": "Sort Order"
+          },
+          "plays_today": {
+            "type": "integer",
+            "title": "Plays Today"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "category",
+          "price_minor",
+          "currency",
+          "device_id",
+          "reader_name",
+          "reader_status",
+          "image_url",
+          "description",
+          "enabled",
+          "sort_order",
+          "plays_today"
+        ],
+        "title": "GameOut"
+      },
+      "GameStat": {
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Game Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "plays": {
+            "type": "integer",
+            "title": "Plays"
+          },
+          "value_minor": {
+            "type": "integer",
+            "title": "Value Minor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "game_id",
+          "name",
+          "category",
+          "plays",
+          "value_minor"
+        ],
+        "title": "GameStat"
+      },
+      "GameUpdate": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GameCategory"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "price_minor": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10000000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Minor"
+          },
+          "image_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Url"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enabled"
+          },
+          "sort_order": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sort Order"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "GameUpdate"
+      },
+      "GuestCreate": {
+        "properties": {
+          "full_name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 2,
+            "title": "Full Name"
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 6,
+            "title": "Phone"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 320
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "child_name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Child Name"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "issue_wristband": {
+            "type": "boolean",
+            "title": "Issue Wristband",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "full_name",
+          "phone"
+        ],
+        "title": "GuestCreate"
+      },
+      "GuestDetailOut": {
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Customer Id"
+          },
+          "full_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Full Name"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "child_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Child Name"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "wallet_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wallet Id"
+          },
+          "balance_minor": {
+            "type": "integer",
+            "title": "Balance Minor"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "wristband": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WristbandOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "low_balance": {
+            "type": "boolean",
+            "title": "Low Balance"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "wristbands": {
+            "items": {
+              "$ref": "#/components/schemas/WristbandOut"
+            },
+            "type": "array",
+            "title": "Wristbands"
+          },
+          "total_recharged_minor": {
+            "type": "integer",
+            "title": "Total Recharged Minor"
+          },
+          "total_bonus_minor": {
+            "type": "integer",
+            "title": "Total Bonus Minor"
+          },
+          "total_played_minor": {
+            "type": "integer",
+            "title": "Total Played Minor"
+          },
+          "plays_count": {
+            "type": "integer",
+            "title": "Plays Count"
+          },
+          "last_visit_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Visit At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "customer_id",
+          "full_name",
+          "phone",
+          "email",
+          "child_name",
+          "status",
+          "wallet_id",
+          "balance_minor",
+          "currency",
+          "wristband",
+          "low_balance",
+          "created_at",
+          "notes",
+          "wristbands",
+          "total_recharged_minor",
+          "total_bonus_minor",
+          "total_played_minor",
+          "plays_count",
+          "last_visit_at"
+        ],
+        "title": "GuestDetailOut"
+      },
+      "GuestListOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/GuestSummaryOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "GuestListOut"
+      },
+      "GuestSummaryOut": {
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Customer Id"
+          },
+          "full_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Full Name"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "child_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Child Name"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "wallet_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wallet Id"
+          },
+          "balance_minor": {
+            "type": "integer",
+            "title": "Balance Minor"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "wristband": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WristbandOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "low_balance": {
+            "type": "boolean",
+            "title": "Low Balance"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "customer_id",
+          "full_name",
+          "phone",
+          "email",
+          "child_name",
+          "status",
+          "wallet_id",
+          "balance_minor",
+          "currency",
+          "wristband",
+          "low_balance",
+          "created_at"
+        ],
+        "title": "GuestSummaryOut"
+      },
+      "GuestUpdate": {
+        "properties": {
+          "full_name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Full Name"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40,
+                "minLength": 6
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 320
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "child_name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Child Name"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "GuestUpdate"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -14910,6 +17087,24 @@
           "expired"
         ],
         "title": "HoldStatus"
+      },
+      "HourStat": {
+        "properties": {
+          "hour": {
+            "type": "integer",
+            "title": "Hour"
+          },
+          "plays": {
+            "type": "integer",
+            "title": "Plays"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hour",
+          "plays"
+        ],
+        "title": "HourStat"
       },
       "KioskCreate": {
         "properties": {
@@ -15475,6 +17670,28 @@
           "status"
         ],
         "title": "MeOut"
+      },
+      "MethodStat": {
+        "properties": {
+          "method": {
+            "$ref": "#/components/schemas/PaymentMethod"
+          },
+          "amount_minor": {
+            "type": "integer",
+            "title": "Amount Minor"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "method",
+          "amount_minor",
+          "count"
+        ],
+        "title": "MethodStat"
       },
       "MqttInfoOut": {
         "properties": {
@@ -16261,6 +18478,183 @@
         "type": "object",
         "title": "OrganizationUpdate"
       },
+      "PackCreate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 2,
+            "title": "Name"
+          },
+          "price_minor": {
+            "type": "integer",
+            "maximum": 10000000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Price Minor"
+          },
+          "bonus_minor": {
+            "type": "integer",
+            "maximum": 10000000.0,
+            "minimum": 0.0,
+            "title": "Bonus Minor",
+            "default": 0
+          },
+          "active": {
+            "type": "boolean",
+            "title": "Active",
+            "default": true
+          },
+          "highlight": {
+            "type": "boolean",
+            "title": "Highlight",
+            "default": false
+          },
+          "sort_order": {
+            "type": "integer",
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Sort Order",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "price_minor"
+        ],
+        "title": "PackCreate"
+      },
+      "PackOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "price_minor": {
+            "type": "integer",
+            "title": "Price Minor"
+          },
+          "bonus_minor": {
+            "type": "integer",
+            "title": "Bonus Minor"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "active": {
+            "type": "boolean",
+            "title": "Active"
+          },
+          "highlight": {
+            "type": "boolean",
+            "title": "Highlight"
+          },
+          "sort_order": {
+            "type": "integer",
+            "title": "Sort Order"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "price_minor",
+          "bonus_minor",
+          "currency",
+          "active",
+          "highlight",
+          "sort_order"
+        ],
+        "title": "PackOut"
+      },
+      "PackUpdate": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80,
+                "minLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "price_minor": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10000000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Minor"
+          },
+          "bonus_minor": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bonus Minor"
+          },
+          "active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active"
+          },
+          "highlight": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Highlight"
+          },
+          "sort_order": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sort Order"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "PackUpdate"
+      },
       "PaginatedApiKeyOut": {
         "properties": {
           "page": {
@@ -17005,6 +19399,15 @@
         ],
         "title": "PaginatedWebhookOut"
       },
+      "PaymentMethod": {
+        "type": "string",
+        "enum": [
+          "cash",
+          "card",
+          "upi"
+        ],
+        "title": "PaymentMethod"
+      },
       "PaymentMethodCode": {
         "type": "string",
         "enum": [
@@ -17086,6 +19489,313 @@
           "server_time"
         ],
         "title": "PingOut"
+      },
+      "PlayListOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PlayOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "PlayListOut"
+      },
+      "PlayOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "game_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Game Id"
+          },
+          "game_name": {
+            "type": "string",
+            "title": "Game Name"
+          },
+          "game_category": {
+            "type": "string",
+            "title": "Game Category"
+          },
+          "card_uid": {
+            "type": "string",
+            "title": "Card Uid"
+          },
+          "customer_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Id"
+          },
+          "customer_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Name"
+          },
+          "child_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Child Name"
+          },
+          "amount_minor": {
+            "type": "integer",
+            "title": "Amount Minor"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "status": {
+            "$ref": "#/components/schemas/PlayStatus"
+          },
+          "decline_reason": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DeclineReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "balance_after_minor": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Balance After Minor"
+          },
+          "transaction_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transaction Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "game_id",
+          "game_name",
+          "game_category",
+          "card_uid",
+          "customer_id",
+          "customer_name",
+          "child_name",
+          "amount_minor",
+          "currency",
+          "status",
+          "decline_reason",
+          "balance_after_minor",
+          "transaction_id",
+          "created_at"
+        ],
+        "title": "PlayOut"
+      },
+      "PlayRequest": {
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Game Id"
+          },
+          "card_uid": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Card Uid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "game_id",
+          "card_uid"
+        ],
+        "title": "PlayRequest"
+      },
+      "PlayResultOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "game_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Game Id"
+          },
+          "game_name": {
+            "type": "string",
+            "title": "Game Name"
+          },
+          "game_category": {
+            "type": "string",
+            "title": "Game Category"
+          },
+          "card_uid": {
+            "type": "string",
+            "title": "Card Uid"
+          },
+          "customer_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Id"
+          },
+          "customer_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Name"
+          },
+          "child_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Child Name"
+          },
+          "amount_minor": {
+            "type": "integer",
+            "title": "Amount Minor"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "status": {
+            "$ref": "#/components/schemas/PlayStatus"
+          },
+          "decline_reason": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DeclineReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "balance_after_minor": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Balance After Minor"
+          },
+          "transaction_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transaction Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "game_id",
+          "game_name",
+          "game_category",
+          "card_uid",
+          "customer_id",
+          "customer_name",
+          "child_name",
+          "amount_minor",
+          "currency",
+          "status",
+          "decline_reason",
+          "balance_after_minor",
+          "transaction_id",
+          "created_at",
+          "message"
+        ],
+        "title": "PlayResultOut"
+      },
+      "PlayStatus": {
+        "type": "string",
+        "enum": [
+          "started",
+          "declined"
+        ],
+        "title": "PlayStatus"
       },
       "ProductCategoryOut": {
         "properties": {
@@ -18039,6 +20749,256 @@
         "type": "object",
         "title": "PublicWebhookUpdate"
       },
+      "RechargeCreate": {
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Customer Id"
+          },
+          "payment_method": {
+            "$ref": "#/components/schemas/PaymentMethod"
+          },
+          "pack_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pack Id"
+          },
+          "amount_minor": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10000000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount Minor",
+            "description": "Custom amount"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "customer_id",
+          "payment_method"
+        ],
+        "title": "RechargeCreate"
+      },
+      "RechargeListOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RechargeOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "RechargeListOut"
+      },
+      "RechargeOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "receipt_no": {
+            "type": "string",
+            "title": "Receipt No"
+          },
+          "customer_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Customer Id"
+          },
+          "customer_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Name"
+          },
+          "child_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Child Name"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "card_uid": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Card Uid"
+          },
+          "pack_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pack Name"
+          },
+          "paid_minor": {
+            "type": "integer",
+            "title": "Paid Minor"
+          },
+          "bonus_minor": {
+            "type": "integer",
+            "title": "Bonus Minor"
+          },
+          "total_credit_minor": {
+            "type": "integer",
+            "title": "Total Credit Minor"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "payment_method": {
+            "$ref": "#/components/schemas/PaymentMethod"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RechargeStatus"
+          },
+          "mock_upi_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mock Upi Ref"
+          },
+          "mock_upi_payload": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mock Upi Payload",
+            "description": "MOCK UPI intent string to render as a QR. Not a real payee."
+          },
+          "balance_after_minor": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Balance After Minor"
+          },
+          "staff_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Staff Name"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "paid_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paid At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "receipt_no",
+          "customer_id",
+          "customer_name",
+          "child_name",
+          "phone",
+          "card_uid",
+          "pack_name",
+          "paid_minor",
+          "bonus_minor",
+          "total_credit_minor",
+          "currency",
+          "payment_method",
+          "status",
+          "mock_upi_ref",
+          "balance_after_minor",
+          "staff_name",
+          "created_at",
+          "paid_at"
+        ],
+        "title": "RechargeOut"
+      },
+      "RechargeStatus": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "paid",
+          "cancelled"
+        ],
+        "title": "RechargeStatus"
+      },
       "ReconciliationIssue": {
         "properties": {
           "kind": {
@@ -18289,6 +21249,60 @@
           "rows"
         ],
         "title": "ReportExportOut"
+      },
+      "SalesDayRow": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "cash_minor": {
+            "type": "integer",
+            "title": "Cash Minor"
+          },
+          "card_minor": {
+            "type": "integer",
+            "title": "Card Minor"
+          },
+          "upi_minor": {
+            "type": "integer",
+            "title": "Upi Minor"
+          },
+          "total_paid_minor": {
+            "type": "integer",
+            "title": "Total Paid Minor"
+          },
+          "bonus_minor": {
+            "type": "integer",
+            "title": "Bonus Minor"
+          },
+          "recharges": {
+            "type": "integer",
+            "title": "Recharges"
+          },
+          "plays": {
+            "type": "integer",
+            "title": "Plays"
+          },
+          "play_value_minor": {
+            "type": "integer",
+            "title": "Play Value Minor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "day",
+          "cash_minor",
+          "card_minor",
+          "upi_minor",
+          "total_paid_minor",
+          "bonus_minor",
+          "recharges",
+          "plays",
+          "play_value_minor"
+        ],
+        "title": "SalesDayRow"
       },
       "SalesReportOut": {
         "properties": {
@@ -19646,6 +22660,49 @@
         "additionalProperties": false,
         "type": "object",
         "title": "WebhookUpdate"
+      },
+      "WristbandIssueRequest": {
+        "properties": {
+          "block_existing": {
+            "type": "boolean",
+            "title": "Block Existing",
+            "description": "Mark the guest's current active bands as lost (lost-band swap).",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "WristbandIssueRequest"
+      },
+      "WristbandOut": {
+        "properties": {
+          "card_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Card Id"
+          },
+          "uid": {
+            "type": "string",
+            "title": "Uid"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "issued_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Issued At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "card_id",
+          "uid",
+          "status",
+          "issued_at"
+        ],
+        "title": "WristbandOut"
       },
       "app__schemas__customer__WalletBalanceOut": {
         "properties": {
