@@ -54,6 +54,11 @@ export const arcadeApi = {
 
   play: (gameId: string, cardUid: string) =>
     post<PlayResult>("/simulate/play", { game_id: gameId, card_uid: cardUid }),
+  // MOCK pay-at-the-game UPI top-up, available to floor staff.
+  readerTopup: (cardUid: string, packId: string) =>
+    post<RechargeOut>("/simulate/topup", { card_uid: cardUid, pack_id: packId }),
+  readerTopupPaid: (id: string) => post<RechargeOut>(`/simulate/topup/${id}/mock-mark-paid`),
+  readerTopupCancel: (id: string) => post<RechargeOut>(`/simulate/topup/${id}/cancel`),
   plays: (params: { limit?: number; game_id?: string; customer_id?: string } = {}) =>
     apiRequest<Schemas["PlayListOut"]>(`${BASE}/plays${toQuery(params)}`),
 

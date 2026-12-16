@@ -26,6 +26,11 @@ export const router = createRouter({
           meta: { permission: "arcade:pos" },
         },
         {
+          path: "arcade/floor",
+          component: () => import("./pages/arcade/FloorPage.vue"),
+          meta: { permission: "arcade:play" },
+        },
+        {
           path: "overview",
           component: () => import("./pages/OverviewPage.vue"),
           meta: { permission: "transactions:read" },

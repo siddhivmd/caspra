@@ -10,7 +10,10 @@ import { arcadeApi, type RechargeOut } from "./api";
 import { inr } from "./format";
 import QrCode from "./QrCode.vue";
 
-const props = defineProps<{ recharge: RechargeOut | null; title?: string }>();
+const props = withDefaults(
+  defineProps<{ recharge: RechargeOut | null; title?: string; via?: "counter" | "reader" }>(),
+  { title: undefined, via: "counter" },
+);
 const emit = defineEmits<{ paid: [recharge: RechargeOut]; close: [] }>();
 const error = ref("");
 
@@ -19,7 +22,8 @@ const onError = (caught: unknown) => {
 };
 // MOCK: stands in for the payment gateway's callback. No real money moves.
 const markPaid = useMutation({
-  mutationFn: (id: string) => arcadeApi.markPaidMock(id),
+  mutationFn: (id: string) =>
+    props.via === "reader" ? arcadeApi.readerTopupPaid(id) : arcadeApi.markPaidMock(id),
   onSuccess: (paid) => {
     error.value = "";
     emit("paid", paid);
@@ -27,7 +31,8 @@ const markPaid = useMutation({
   onError,
 });
 const cancel = useMutation({
-  mutationFn: (id: string) => arcadeApi.cancelRecharge(id),
+  mutationFn: (id: string) =>
+    props.via === "reader" ? arcadeApi.readerTopupCancel(id) : arcadeApi.cancelRecharge(id),
   onSuccess: () => {
     error.value = "";
     emit("close");
