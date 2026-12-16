@@ -105,6 +105,8 @@ python scripts/gen_openapi.py        # → openapi.json
 
 ## Demo data
 
+For the arcade / play-centre pitch demo (ArcadeOS), see [DEMO.md](DEMO.md).
+
 After applying the Alembic migrations, create a separate demo tenant with coherent
 customers, cards, wallets, devices, balanced ledger entries, refunds, offline-review
 items, and webhook deliveries from the latest 30 days:
