@@ -9,6 +9,7 @@ import PageHeader from "./PageHeader.vue";
 import SearchField from "./SearchField.vue";
 import StatusMark from "./StatusMark.vue";
 import UiButton from "./UiButton.vue";
+import { brand } from "../brand";
 
 export type ResourceRecord = Record<string, unknown> & { id: string };
 export type ResourceColumn = {
@@ -64,7 +65,7 @@ function cellValue(row: ResourceRecord, column: ResourceColumn) {
   if (column.kind === "money") {
     return formatMoney(
       Number(row[column.key]),
-      String(row[column.currencyKey ?? "currency"] ?? "USD"),
+      String(row[column.currencyKey ?? "currency"] ?? brand.currency),
     );
   }
   return renderValue(row[column.key]);

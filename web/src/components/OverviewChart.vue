@@ -13,6 +13,7 @@ import {
 } from "chart.js";
 import { computed } from "vue";
 import { Line } from "vue-chartjs";
+import { brand } from "../brand";
 
 ChartJS.register(
   CategoryScale,
@@ -87,7 +88,7 @@ const options = computed<ChartOptions<"line">>(() => ({
     tooltip: {
       callbacks: {
         label(context) {
-          return `${context.dataset.label}: ${new Intl.NumberFormat(undefined, {
+          return `${context.dataset.label}: ${new Intl.NumberFormat(brand.locale, {
             style: "currency",
             currency: props.currency,
           }).format(Number(context.parsed.y))}`;

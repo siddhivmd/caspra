@@ -19,6 +19,7 @@ import SearchField from "../components/SearchField.vue";
 import TransactionTable from "../components/TransactionTable.vue";
 import UiButton from "../components/UiButton.vue";
 import { downloadJson, formatMoney, formatTime } from "../utils/format";
+import { brand } from "../brand";
 
 const search = ref("");
 const statusFilter = ref("");
@@ -119,13 +120,13 @@ async function downloadExport() {
       <div class="border-r border-line px-4 py-3 max-[760px]:border-r-0 max-[760px]:border-b">
         <small class="text-[11px] text-muted">Credit volume</small>
         <strong class="block text-lg">{{
-          formatMoney(stats.data.value?.total_credit_minor ?? 0, stats.data.value?.currency ?? "USD")
+          formatMoney(stats.data.value?.total_credit_minor ?? 0, stats.data.value?.currency ?? brand.currency)
         }}</strong>
       </div>
       <div class="px-4 py-3">
         <small class="text-[11px] text-muted">Debit volume</small>
         <strong class="block text-lg">{{
-          formatMoney(stats.data.value?.total_debit_minor ?? 0, stats.data.value?.currency ?? "USD")
+          formatMoney(stats.data.value?.total_debit_minor ?? 0, stats.data.value?.currency ?? brand.currency)
         }}</strong>
       </div>
     </section>

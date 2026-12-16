@@ -23,6 +23,7 @@ import ResourcePage, {
 } from "../components/ResourcePage.vue";
 import UiButton from "../components/UiButton.vue";
 import { toMinor } from "../utils/format";
+import { brand } from "../brand";
 
 const endpoint = "/admin/api/v1/wallets";
 const queryClient = useQueryClient();
@@ -34,7 +35,7 @@ const mode = ref<"create" | "topup" | "deduct" | "transfer" | null>(null);
 const amount = ref("");
 const reason = ref("");
 const customerId = ref("");
-const currency = ref("USD");
+const currency = ref<string>(brand.currency);
 const walletType = ref<WalletType>("credit");
 const fromWalletId = ref("");
 const toWalletId = ref("");
@@ -62,7 +63,7 @@ function close() {
   amount.value = "";
   reason.value = "";
   customerId.value = "";
-  currency.value = "USD";
+  currency.value = brand.currency;
   walletType.value = "credit";
   fromWalletId.value = "";
   toWalletId.value = "";
@@ -95,7 +96,7 @@ const topup = useMutation({
   mutationFn: () =>
     topupWallet(String(wallet.value?.id), {
       amount_minor: toMinor(amount.value),
-      currency: String(wallet.value?.currency ?? "USD"),
+      currency: String(wallet.value?.currency ?? brand.currency),
       description: reason.value,
     }),
   onSuccess: async () => {
@@ -108,7 +109,7 @@ const deduct = useMutation({
   mutationFn: () =>
     deductWallet(String(wallet.value?.id), {
       amount_minor: toMinor(amount.value),
-      currency: String(wallet.value?.currency ?? "USD"),
+      currency: String(wallet.value?.currency ?? brand.currency),
       description: reason.value,
     }),
   onSuccess: async () => {

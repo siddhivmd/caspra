@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import FormField from "./FormField.vue";
+import { brand } from "../brand";
 
 withDefaults(
   defineProps<{
@@ -9,7 +10,7 @@ withDefaults(
     required?: boolean;
     min?: string;
   }>(),
-  { label: "Amount", currency: "USD", required: true, min: "0.01" },
+  { label: "Amount", currency: brand.currency, required: true, min: "0.01" },
 );
 
 defineEmits<{ "update:modelValue": [value: string] }>();

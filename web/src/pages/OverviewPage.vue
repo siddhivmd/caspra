@@ -18,6 +18,7 @@ import RefundDrawer from "../components/RefundDrawer.vue";
 import StatusMark from "../components/StatusMark.vue";
 import TransactionTable from "../components/TransactionTable.vue";
 import { formatMoney, formatTime } from "../utils/format";
+import { brand } from "../brand";
 
 type OverviewData = {
   transactions: Schemas["PaginatedTransactionOut"];
@@ -58,7 +59,7 @@ const refundTransaction = ref<TransactionOut | null>(null);
 const derived = computed(() => {
   if (!overview.data.value) return null;
   const data = overview.data.value;
-  const currency = data.wallets.items[0]?.currency ?? data.daily.currency ?? "USD";
+  const currency = data.wallets.items[0]?.currency ?? data.daily.currency ?? brand.currency;
   const liability = data.wallets.items.reduce(
     (total, wallet) => total + wallet.balance_minor,
     0,

@@ -1,5 +1,8 @@
-export function formatMoney(amountMinor: number, currency = "USD") {
-  return new Intl.NumberFormat(undefined, {
+import { brand } from "../brand";
+
+// Platform screens follow the brand currency and locale too (INR, en-IN by default).
+export function formatMoney(amountMinor: number, currency: string = brand.currency) {
+  return new Intl.NumberFormat(brand.locale, {
     style: "currency",
     currency,
   }).format(amountMinor / 100);
