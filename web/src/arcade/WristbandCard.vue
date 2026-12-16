@@ -15,7 +15,7 @@ defineProps<{
   <div
     class="wristband flex h-[96px] w-full max-w-[640px] items-stretch overflow-hidden rounded-[14px] border-2 border-primary bg-white text-ink"
   >
-    <div class="flex w-[34%] flex-col justify-center gap-0.5 bg-primary px-4 text-white">
+    <div class="flex w-[34%] min-w-0 flex-col justify-center gap-0.5 bg-primary px-4 text-white">
       <strong class="truncate text-[15px] leading-tight">{{ brand.venueName }}</strong>
       <span class="text-[10px] uppercase tracking-[0.12em] text-white/75">
         Powered by {{ brand.name }}

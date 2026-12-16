@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {
   RiCheckboxCircleLine,
+  RiHistoryLine,
   RiPrinterLine,
   RiQrCodeLine,
   RiRefreshLine,
@@ -236,6 +237,12 @@ function printBand(detail: GuestDetail) {
               >
                 Wristband QR
               </UiButton>
+              <RouterLink
+                :to="`/arcade/guests/${guest.data.value.customer_id}`"
+                class="inline-flex min-h-9 items-center gap-2 rounded-md border border-line-strong bg-white px-3.5 text-[12px] font-semibold text-ink hover:bg-subtle"
+              >
+                <RiHistoryLine aria-hidden="true" class="size-4" /> History &amp; refunds
+              </RouterLink>
               <UiButton variant="secondary" :icon="RiRefreshLine" @click="replaceOpen = true">
                 {{ guest.data.value.wristband?.status === "active" ? "Replace lost band" : "Issue new band" }}
               </UiButton>

@@ -15,6 +15,7 @@ import {
   RiRfidLine,
   RiSettings3Line,
   RiStore2Line,
+  RiUserHeartLine,
   RiWallet3Line,
   RiWebhookLine,
   RiWifiOffLine,
@@ -34,6 +35,7 @@ type NavItem = { to: string; label: string; icon: Component; permission?: string
 const arcadeNavigation: NavItem[] = [
   { to: "/arcade/counter", label: "Counter", icon: RiStore2Line, permission: "arcade:pos" },
   { to: "/arcade/floor", label: "Game floor", icon: RiGamepadLine, permission: "arcade:play" },
+  { to: "/arcade/guests", label: "Guests", icon: RiUserHeartLine, permission: "arcade:pos" },
 ];
 
 const platformNavigation: NavItem[] = [

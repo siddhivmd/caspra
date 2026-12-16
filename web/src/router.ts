@@ -31,6 +31,16 @@ export const router = createRouter({
           meta: { permission: "arcade:play" },
         },
         {
+          path: "arcade/guests",
+          component: () => import("./pages/arcade/GuestsPage.vue"),
+          meta: { permission: "arcade:pos" },
+        },
+        {
+          path: "arcade/guests/:id",
+          component: () => import("./pages/arcade/GuestProfilePage.vue"),
+          meta: { permission: "arcade:pos" },
+        },
+        {
           path: "overview",
           component: () => import("./pages/OverviewPage.vue"),
           meta: { permission: "transactions:read" },

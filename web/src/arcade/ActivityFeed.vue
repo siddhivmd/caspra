@@ -64,7 +64,8 @@ const REASONS: Record<string, string> = {
           <strong class="truncate text-[12px]">{{ play.game_name }}</strong>
           <small class="truncate text-[11px] text-muted">
             {{ play.child_name || play.customer_name || play.card_uid }}
-            <template v-if="play.status !== 'started'">
+            <template v-if="play.status === 'refunded'"> · Refunded</template>
+            <template v-else-if="play.status !== 'started'">
               · {{ REASONS[play.decline_reason ?? ""] ?? "Declined" }}
             </template>
           </small>

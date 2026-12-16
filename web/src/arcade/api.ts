@@ -41,6 +41,10 @@ export const arcadeApi = {
     apiRequest<Schemas["GuestListOut"]>(`${BASE}/guests${toQuery(params)}`),
   guest: (id: string) => apiRequest<GuestDetail>(`${BASE}/guests/${id}`),
   createGuest: (payload: GuestCreate) => post<GuestDetail>("/guests", payload),
+  blockBand: (id: string) => post<GuestDetail>(`/guests/${id}/wristband/block`),
+  unblockBand: (id: string) => post<GuestDetail>(`/guests/${id}/wristband/unblock`),
+  refundPlay: (playId: string, reason: string) =>
+    post<PlayOut>(`/plays/${playId}/refund`, { reason }),
   issueWristband: (id: string, blockExisting = true) =>
     post<GuestDetail>(`/guests/${id}/wristbands`, { block_existing: blockExisting }),
 
