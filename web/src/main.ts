@@ -4,6 +4,7 @@ import { createApp } from "vue";
 import App from "./App.vue";
 import "./app.css";
 import { initializeAuth } from "./auth/useAuth";
+import { applyBrand } from "./brand";
 import { router } from "./router";
 
 const queryOptions: VueQueryPluginOptions = {
@@ -18,5 +19,6 @@ const queryOptions: VueQueryPluginOptions = {
   },
 };
 
+applyBrand();
 createApp(App).use(VueQueryPlugin, queryOptions).use(router).mount("#root");
 void initializeAuth();

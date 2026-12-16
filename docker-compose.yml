@@ -81,5 +81,14 @@ services:
         condition: service_completed_successfully
     stop_grace_period: 30s
 
+  web:
+    build:
+      context: ./web
+    ports:
+      - "${WEB_PORT:-3000}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
 volumes:
   pgdata:

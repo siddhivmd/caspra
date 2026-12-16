@@ -17,14 +17,27 @@ import {
   RiWebhookLine,
   RiWifiOffLine,
 } from "@remixicon/vue";
-import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { type Component, computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 
+import { roleLabel } from "../arcade/roles";
 import { useAuth } from "../auth/useAuth";
+import { brand } from "../brand";
+import BrandMark from "./BrandMark.vue";
 import IconButton from "./IconButton.vue";
 
-const navigation = [
-  { to: "/", label: "Overview", icon: RiDashboardLine },
+type NavItem = { to: string; label: string; icon: Component; permission?: string };
+
+// Arcade screens first; Caspra's platform screens follow for the owner.
+const arcadeNavigation: NavItem[] = [];
+
+const platformNavigation: NavItem[] = [
+  {
+    to: "/overview",
+    label: "Ledger overview",
+    icon: RiDashboardLine,
+    permission: "transactions:read",
+  },
   { to: "/customers", label: "Customers", icon: RiGroupLine, permission: "customers:read" },
   { to: "/cards", label: "Cards", icon: RiBankCardLine, permission: "cards:read" },
   { to: "/wallets", label: "Wallets", icon: RiWallet3Line, permission: "wallets:read" },
@@ -61,6 +74,7 @@ const navigation = [
     permission: "settings:manage",
   },
 ];
+const navigation = [...arcadeNavigation, ...platformNavigation];
 
 const route = useRoute();
 const { user, permissions, logout } = useAuth();
@@ -70,9 +84,10 @@ const userMenuButtonRef = ref<HTMLButtonElement | null>(null);
 const userMenuRef = ref<HTMLElement | null>(null);
 const current = computed(
   () => {
-    const direct = navigation.find((item) =>
-      item.to === "/" ? route.path === "/" : route.path.startsWith(item.to),
-    );
+    // Longest matching prefix wins, so /arcade/counter is not labelled as /arcade.
+    const direct = navigation
+      .filter((item) => route.path === item.to || route.path.startsWith(`${item.to}/`))
+      .sort((a, b) => b.to.length - a.to.length)[0];
     if (direct) return direct;
     if (route.path.startsWith("/settings")) return navigation.find((item) => item.to === "/settings") ?? { to: "/settings", label: "Settings", icon: RiSettings3Line };
     if (route.path === "/notifications") {
@@ -84,9 +99,14 @@ const current = computed(
     return { to: route.path, label: "Overview", icon: RiDashboardLine };
   },
 );
-const visibleNavigation = computed(() =>
-  navigation.filter((item) => !item.permission || permissions.value.has(item.permission)),
+const allowed = (item: NavItem) => !item.permission || permissions.value.has(item.permission);
+const navSections = computed(() =>
+  [
+    { label: "Arcade", items: arcadeNavigation.filter(allowed) },
+    { label: "Platform", items: platformNavigation.filter(allowed) },
+  ].filter((section) => section.items.length > 0),
 );
+const role = computed(() => roleLabel(permissions.value));
 
 const closeUserMenu = () => {
   userMenuOpen.value = false;
@@ -145,8 +165,8 @@ watch(
       :class="mobileNav ? 'translate-x-0 shadow-[10px_0_30px_rgb(20_24_28/24%)]' : ''"
     >
       <div class="flex h-16 shrink-0 items-center gap-2.5 px-[18px] text-[15px] font-extrabold tracking-[0.04em]">
-        <span class="grid size-7 place-items-center rounded-md bg-primary text-[13px]" aria-hidden="true">C</span>
-        <span>CASPRA</span>
+        <BrandMark />
+        <span>{{ brand.name }}</span>
         <IconButton
           label="Close navigation"
           :icon="RiCloseLine"
@@ -154,19 +174,23 @@ watch(
           @click="mobileNav = false"
         />
       </div>
-      <nav class="grid gap-0.5 px-2.5 py-3" aria-label="Primary navigation">
-        <RouterLink
-          v-for="item in visibleNavigation"
-          :key="item.to"
-          :to="item.to"
-          class="flex h-10 items-center gap-3 rounded-md border-l-[3px] border-transparent px-2.5 text-[12px] font-semibold text-[#d8dde1] transition-colors hover:bg-sidebar-raised hover:text-white"
-          active-class="!border-primary !bg-sidebar-raised !text-white"
-          :exact-active-class="item.to === '/' ? '!border-primary !bg-sidebar-raised !text-white' : ''"
-          @click="mobileNav = false"
-        >
-          <component :is="item.icon" aria-hidden="true" class="size-[19px] shrink-0" />
-          <span>{{ item.label }}</span>
-        </RouterLink>
+      <nav class="grid gap-4 overflow-y-auto px-2.5 py-3" aria-label="Primary navigation">
+        <div v-for="section in navSections" :key="section.label" class="grid gap-0.5">
+          <p class="px-2.5 pb-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[#8b939b]">
+            {{ section.label }}
+          </p>
+          <RouterLink
+            v-for="item in section.items"
+            :key="item.to"
+            :to="item.to"
+            class="flex h-10 items-center gap-3 rounded-md border-l-[3px] border-transparent px-2.5 text-[12px] font-semibold text-[#d8dde1] transition-colors hover:bg-sidebar-raised hover:text-white"
+            :class="current.to === item.to ? '!border-primary !bg-sidebar-raised !text-white' : ''"
+            @click="mobileNav = false"
+          >
+            <component :is="item.icon" aria-hidden="true" class="size-[19px] shrink-0" />
+            <span>{{ item.label }}</span>
+          </RouterLink>
+        </div>
       </nav>
       <div class="mt-auto flex items-center gap-2 border-t border-sidebar-raised px-[18px] py-5 text-[10px] text-[#d8dde1]">
         <span class="size-2 rounded-full bg-[#21b34b]" aria-hidden="true" />
@@ -189,11 +213,11 @@ watch(
         <div class="flex items-center gap-2">
           <button
             class="flex h-9 items-center gap-2 rounded-md border border-line bg-white px-3 text-[11px] text-ink max-[760px]:hidden"
-            title="Current organization"
+            title="Signed-in role"
+            type="button"
           >
             <RiBuilding2Line aria-hidden="true" class="size-4" />
-            <span>Primary venue</span>
-            <RiArrowDownSLine aria-hidden="true" class="size-[15px]" />
+            <span>{{ brand.venueName }} · {{ role }}</span>
           </button>
           <RouterLink
             to="/notifications"

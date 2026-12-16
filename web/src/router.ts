@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router";
 
 import { initializeAuth, useAuth } from "./auth/useAuth";
+import { homePath } from "./arcade/roles";
 import AppShell from "./components/AppShell.vue";
 
 export const router = createRouter({
@@ -10,7 +11,20 @@ export const router = createRouter({
       path: "/",
       component: AppShell,
       children: [
-        { path: "", component: () => import("./pages/OverviewPage.vue") },
+        {
+          // Each role lands on its own home: owner dashboard, counter, or game floor.
+          path: "",
+          component: { render: () => null },
+          beforeEnter: () => {
+            const { user, permissions } = useAuth();
+            return user.value ? homePath(permissions.value) : true;
+          },
+        },
+        {
+          path: "overview",
+          component: () => import("./pages/OverviewPage.vue"),
+          meta: { permission: "transactions:read" },
+        },
         {
           path: "customers",
           component: () => import("./pages/CustomersPage.vue"),
