@@ -153,7 +153,7 @@ const periodLabel = computed(() =>
     <DataState v-if="rangeError" kind="empty" message="Pick a valid date range" />
     <DataState v-else-if="report.isPending.value" message="Building the report" />
     <DataState v-else-if="report.isError.value" kind="error" :message="errorMessage" retry @retry="report.refetch()" />
-    <div v-else-if="r && totals" class="grid gap-4" :class="report.isFetching.value ? 'opacity-70' : ''">
+    <div v-else-if="r && totals" class="grid grid-cols-1 gap-4" :class="report.isFetching.value ? 'opacity-70' : ''">
       <section class="grid grid-cols-4 gap-3 max-[1100px]:grid-cols-2 max-[560px]:grid-cols-1">
         <article v-for="tile in tiles" :key="tile.label" class="rounded-xl border border-line bg-white p-4">
           <p class="text-[12px] font-semibold text-muted">{{ tile.label }}</p>
