@@ -5,6 +5,7 @@ import {
   RiBuilding2Line,
   RiCloseLine,
   RiDashboardLine,
+  RiFileChartLine,
   RiFileList3Line,
   RiGamepadLine,
   RiGroupLine,
@@ -39,6 +40,7 @@ const arcadeNavigation: NavItem[] = [
   { to: "/arcade/counter", label: "Counter", icon: RiStore2Line, permission: "arcade:pos" },
   { to: "/arcade/floor", label: "Game floor", icon: RiGamepadLine, permission: "arcade:play" },
   { to: "/arcade/guests", label: "Guests", icon: RiUserHeartLine, permission: "arcade:pos" },
+  { to: "/arcade/reports", label: "Reports", icon: RiFileChartLine, permission: "reports:read" },
   { to: "/arcade/games", label: "Games & pricing", icon: RiPriceTag3Line, permission: "arcade:manage" },
 ];
 

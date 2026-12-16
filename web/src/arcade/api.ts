@@ -98,5 +98,5 @@ export async function downloadSalesCsv(kind: "daily" | "games", dateFrom: string
   link.href = URL.createObjectURL(blob);
   link.download = `arcade-${kind}-${dateFrom}-to-${dateTo}.csv`;
   link.click();
-  URL.revokeObjectURL(link.href);
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
