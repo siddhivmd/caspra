@@ -182,6 +182,15 @@ class RechargeCreate(BaseModel):
         return self
 
 
+class ReaderTopupRequest(BaseModel):
+    """MOCK pay-at-the-game top-up: the reader shows a UPI QR for the scanned band."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    card_uid: str = Field(..., min_length=1, max_length=120)
+    pack_id: UUID
+
+
 class RechargeOut(BaseModel):
     id: UUID
     receipt_no: str

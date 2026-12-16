@@ -392,3 +392,71 @@ class TestReports:
         )
         assert csv_resp.headers["content-type"].startswith("text/csv")
         assert "Turbo Racer,racing,2,160.00" in csv_resp.text
+
+
+class TestReaderTopup:
+    """MOCK pay-at-the-game top-up, available to floor staff without counter rights."""
+
+    async def _setup(self, client, db_engine, seeded_admin, auth_headers_admin):
+        pack = await client.post(
+            f"{BASE}/packs",
+            json={"name": "Starter", "price_minor": 20_000, "bonus_minor": 2_000},
+            headers=auth_headers_admin,
+        )
+        assert pack.status_code == 201, pack.text
+        guest = await _guest(client, auth_headers_admin)
+        floor = await _staff_headers(db_engine, seeded_admin["tenant_id"], ["arcade:play"])
+        return pack.json(), guest, floor
+
+    async def test_floor_staff_tops_up_a_low_band_then_plays(
+        self, client, db_engine, seeded_admin, auth_headers_admin
+    ):
+        pack, guest, floor = await self._setup(client, db_engine, seeded_admin, auth_headers_admin)
+        game = await _game(client, auth_headers_admin, price_minor=10_000)
+        uid = guest["wristband"]["uid"]
+        assert (await _play(client, floor, game["id"], uid))["status"] == "declined"
+
+        started = await client.post(
+            f"{BASE}/simulate/topup", json={"card_uid": uid, "pack_id": pack["id"]}, headers=floor
+        )
+        assert started.status_code == 201, started.text
+        topup = started.json()
+        assert topup["status"] == "pending"
+        assert topup["mock_upi_payload"].startswith("upi://pay?")
+
+        paid = await client.post(
+            f"{BASE}/simulate/topup/{topup['id']}/mock-mark-paid", headers=floor
+        )
+        assert paid.status_code == 200, paid.text
+        assert paid.json()["status"] == "paid"
+        assert paid.json()["balance_after_minor"] == 22_000
+
+        played = await _play(client, floor, game["id"], uid)
+        assert played["status"] == "started"
+        assert played["balance_after_minor"] == 12_000
+
+    async def test_lost_band_cannot_top_up_at_a_game(
+        self, client, db_engine, seeded_admin, auth_headers_admin
+    ):
+        pack, guest, floor = await self._setup(client, db_engine, seeded_admin, auth_headers_admin)
+        old_uid = guest["wristband"]["uid"]
+        swapped = await client.post(
+            f"{BASE}/guests/{guest['customer_id']}/wristbands",
+            json={"block_existing": True},
+            headers=auth_headers_admin,
+        )
+        assert swapped.status_code == 201, swapped.text
+        resp = await client.post(
+            f"{BASE}/simulate/topup",
+            json={"card_uid": old_uid, "pack_id": pack["id"]},
+            headers=floor,
+        )
+        assert resp.status_code == 409
+
+    async def test_reader_cannot_settle_a_counter_cash_sale(
+        self, client, db_engine, seeded_admin, auth_headers_admin
+    ):
+        _pack, guest, floor = await self._setup(client, db_engine, seeded_admin, auth_headers_admin)
+        cash = await _recharge(client, auth_headers_admin, guest["customer_id"], method="cash")
+        resp = await client.post(f"{BASE}/simulate/topup/{cash['id']}/cancel", headers=floor)
+        assert resp.status_code == 409

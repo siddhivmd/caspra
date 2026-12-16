@@ -1730,6 +1730,63 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/api/v1/arcade/simulate/topup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Simulate Reader Topup
+         * @description MOCK pay-at-the-game: start a UPI top-up for the scanned band (shown as a QR).
+         */
+        post: operations["simulate_reader_topup_admin_api_v1_arcade_simulate_topup_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/api/v1/arcade/simulate/topup/{recharge_id}/mock-mark-paid": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Simulate Reader Topup Paid
+         * @description MOCK: the guest paid the reader's UPI QR.
+         */
+        post: operations["simulate_reader_topup_paid_admin_api_v1_arcade_simulate_topup__recharge_id__mock_mark_paid_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/api/v1/arcade/simulate/topup/{recharge_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Simulate Reader Topup Cancel */
+        post: operations["simulate_reader_topup_cancel_admin_api_v1_arcade_simulate_topup__recharge_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/api/v1/arcade/plays": {
         parameters: {
             query?: never;
@@ -6120,6 +6177,19 @@ export interface components {
             events?: string[] | null;
             /** Active */
             active?: boolean | null;
+        };
+        /**
+         * ReaderTopupRequest
+         * @description MOCK pay-at-the-game top-up: the reader shows a UPI QR for the scanned band.
+         */
+        ReaderTopupRequest: {
+            /** Card Uid */
+            card_uid: string;
+            /**
+             * Pack Id
+             * Format: uuid
+             */
+            pack_id: string;
         };
         /** RechargeCreate */
         RechargeCreate: {
@@ -10543,6 +10613,101 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PlayResultOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    simulate_reader_topup_admin_api_v1_arcade_simulate_topup_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReaderTopupRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RechargeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    simulate_reader_topup_paid_admin_api_v1_arcade_simulate_topup__recharge_id__mock_mark_paid_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                recharge_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RechargeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    simulate_reader_topup_cancel_admin_api_v1_arcade_simulate_topup__recharge_id__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                recharge_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RechargeOut"];
                 };
             };
             /** @description Validation Error */

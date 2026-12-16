@@ -493,11 +493,20 @@ class Seeder:
         guest.last_seen = clock
 
 
-def _visit_times(rng: random.Random, day: date, index: int, days: int) -> list[datetime]:
+def _visit_times(
+    rng: random.Random, day: date, index: int, days: int, now: datetime
+) -> list[datetime]:
     weekday = day.weekday()
     base = {4: 30, 5: 56, 6: 60}.get(weekday, 22)
     growth = 1 + 0.15 * index / max(days - 1, 1)  # gentle month-on-month growth story
     count = max(5, round(base * growth * rng.uniform(0.82, 1.18)))
+    if day == now.astimezone(VENUE_TZ).date():
+        # Demo day: a full day's footfall in the hours before the seed ran, so "today"
+        # tiles look busy whenever the pitch happens. The last visits trail off near now.
+        start = max(datetime.combine(day, time.min, VENUE_TZ), now - timedelta(hours=8))
+        span = max((now - timedelta(minutes=20) - start).total_seconds(), 60.0)
+        offsets = sorted(span * rng.random() ** 0.7 for _ in range(count))
+        return [start + timedelta(seconds=offset) for offset in offsets]
     hours = WEEKEND_HOURS if weekday >= 5 else WEEKDAY_HOURS
     picked = rng.choices(list(hours), weights=list(hours.values()), k=count)
     times = [
@@ -683,7 +692,7 @@ async def seed(db: AsyncSession, args: argparse.Namespace) -> dict[str, object]:
     )
     for index in range(args.days):
         day = first_day + timedelta(days=index)
-        for at in _visit_times(rng, day, index, args.days):
+        for at in _visit_times(rng, day, index, args.days, now):
             if at <= now:
                 seeder.visit(at, now)
 

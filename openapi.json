@@ -5847,6 +5847,150 @@
         ]
       }
     },
+    "/admin/api/v1/arcade/simulate/topup": {
+      "post": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "Simulate Reader Topup",
+        "description": "MOCK pay-at-the-game: start a UPI top-up for the scanned band (shown as a QR).",
+        "operationId": "simulate_reader_topup_admin_api_v1_arcade_simulate_topup_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReaderTopupRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RechargeOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/admin/api/v1/arcade/simulate/topup/{recharge_id}/mock-mark-paid": {
+      "post": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "Simulate Reader Topup Paid",
+        "description": "MOCK: the guest paid the reader's UPI QR.",
+        "operationId": "simulate_reader_topup_paid_admin_api_v1_arcade_simulate_topup__recharge_id__mock_mark_paid_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "recharge_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Recharge Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RechargeOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/api/v1/arcade/simulate/topup/{recharge_id}/cancel": {
+      "post": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "Simulate Reader Topup Cancel",
+        "operationId": "simulate_reader_topup_cancel_admin_api_v1_arcade_simulate_topup__recharge_id__cancel_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "recharge_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Recharge Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RechargeOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/admin/api/v1/arcade/plays": {
       "get": {
         "tags": [
@@ -20748,6 +20892,29 @@
         "additionalProperties": false,
         "type": "object",
         "title": "PublicWebhookUpdate"
+      },
+      "ReaderTopupRequest": {
+        "properties": {
+          "card_uid": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Card Uid"
+          },
+          "pack_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Pack Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "card_uid",
+          "pack_id"
+        ],
+        "title": "ReaderTopupRequest",
+        "description": "MOCK pay-at-the-game top-up: the reader shows a UPI QR for the scanned band."
       },
       "RechargeCreate": {
         "properties": {

@@ -38,6 +38,7 @@ from app.arcade.schemas import (
     PlayOut,
     PlayRequest,
     PlayResultOut,
+    ReaderTopupRequest,
     RechargeCreate,
     RechargeOut,
     WristbandIssueRequest,
@@ -631,6 +632,47 @@ class ArcadeService:
         if not is_upi:
             await self._settle(db, recharge)
         return await self.get_recharge(db, tenant_id, recharge.id)
+
+    async def reader_topup_mock(
+        self, db: AsyncSession, tenant_id: UUID, staff: User, payload: ReaderTopupRequest
+    ) -> RechargeOut:
+        """MOCK pay-at-the-game top-up: a pending UPI recharge for the scanned band's guest."""
+        card = (
+            (
+                await db.execute(
+                    select(Card).where(
+                        Card.tenant_id == tenant_id, Card.uid == payload.card_uid.strip()
+                    )
+                )
+            )
+            .scalars()
+            .first()
+        )
+        if card is None or card.customer_id is None:
+            raise NotFoundError("Wristband", payload.card_uid)
+        if card.status != CardStatus.ACTIVE.value:
+            raise ConflictError("This wristband is not active; please visit the counter")
+        return await self.create_recharge(
+            db,
+            tenant_id,
+            staff,
+            RechargeCreate(
+                customer_id=card.customer_id,
+                payment_method=PaymentMethod.UPI,
+                pack_id=payload.pack_id,
+            ),
+        )
+
+    async def reader_topup_settle_mock(
+        self, db: AsyncSession, tenant_id: UUID, recharge_id: UUID, *, paid: bool
+    ) -> RechargeOut:
+        """Confirm or cancel a pay-at-the-game top-up. Only UPI recharges qualify."""
+        recharge = await self._get_recharge_row(db, tenant_id, recharge_id)
+        if recharge.payment_method != PaymentMethod.UPI.value:
+            raise ConflictError("Only UPI top-ups can be settled from a game reader")
+        if paid:
+            return await self.mark_paid_mock(db, tenant_id, recharge_id)
+        return await self.cancel_recharge(db, tenant_id, recharge_id)
 
     async def mark_paid_mock(
         self, db: AsyncSession, tenant_id: UUID, recharge_id: UUID

@@ -25,6 +25,7 @@ from app.arcade.models import (
     RechargeStatus,
 )
 from app.arcade.schemas import (
+    ArcadeSalesReportOut,
     DailyPoint,
     DashboardOut,
     DayTotals,
@@ -32,7 +33,6 @@ from app.arcade.schemas import (
     HourStat,
     MethodStat,
     SalesDayRow,
-    ArcadeSalesReportOut,
 )
 from app.arcade.service import (
     LOW_BALANCE_MINOR,

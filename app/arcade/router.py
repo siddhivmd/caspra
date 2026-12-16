@@ -12,6 +12,7 @@ from app.api import deps
 from app.api.deps import get_current_admin, require_admin_permission
 from app.arcade import reports
 from app.arcade.schemas import (
+    ArcadeSalesReportOut,
     DashboardOut,
     GameCreate,
     GameOut,
@@ -26,10 +27,10 @@ from app.arcade.schemas import (
     PlayListOut,
     PlayRequest,
     PlayResultOut,
+    ReaderTopupRequest,
     RechargeCreate,
     RechargeListOut,
     RechargeOut,
-    ArcadeSalesReportOut,
     WristbandIssueRequest,
 )
 from app.arcade.service import ArcadeService, GuestFilter, venue_today
@@ -181,6 +182,29 @@ async def simulate_play(
     Returns 200 for both outcomes; ``status`` is ``started`` or ``declined``.
     """
     return await ArcadeService().simulate_play(db, request.app, user.tenant_id, payload)
+
+
+@router.post("/simulate/topup", response_model=RechargeOut, status_code=status.HTTP_201_CREATED)
+async def simulate_reader_topup(
+    payload: ReaderTopupRequest, db: Db, user: FloorStaff
+) -> RechargeOut:
+    """MOCK pay-at-the-game: start a UPI top-up for the scanned band (shown as a QR)."""
+    return await ArcadeService().reader_topup_mock(db, user.tenant_id, user, payload)
+
+
+@router.post("/simulate/topup/{recharge_id}/mock-mark-paid", response_model=RechargeOut)
+async def simulate_reader_topup_paid(recharge_id: UUID, db: Db, user: FloorStaff) -> RechargeOut:
+    """MOCK: the guest paid the reader's UPI QR."""
+    return await ArcadeService().reader_topup_settle_mock(
+        db, user.tenant_id, recharge_id, paid=True
+    )
+
+
+@router.post("/simulate/topup/{recharge_id}/cancel", response_model=RechargeOut)
+async def simulate_reader_topup_cancel(recharge_id: UUID, db: Db, user: FloorStaff) -> RechargeOut:
+    return await ArcadeService().reader_topup_settle_mock(
+        db, user.tenant_id, recharge_id, paid=False
+    )
 
 
 @router.get("/plays", response_model=PlayListOut)
