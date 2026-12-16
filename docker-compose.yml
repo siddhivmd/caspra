@@ -57,6 +57,14 @@ services:
       dockerfile: Dockerfile
     command: ["celery", "-A", "app.workers.celery_app.celery_app", "worker", "--loglevel=INFO"]
     env_file: [.env]
+    # The image's default healthcheck polls the API's HTTP port, which a worker doesn't serve.
+    # Ask this worker to answer a ping over the broker instead.
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A app.workers.celery_app.celery_app inspect ping -d celery@$$HOSTNAME --timeout 10 > /dev/null"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+      start_period: 30s
     depends_on:
       postgres:
         condition: service_healthy
@@ -72,6 +80,14 @@ services:
       dockerfile: Dockerfile
     command: ["celery", "-A", "app.workers.celery_app.celery_app", "beat", "--loglevel=INFO", "--schedule", "/tmp/celerybeat-schedule"]
     env_file: [.env]
+    # Beat serves nothing to ping: check the beat process is running and the broker it
+    # publishes to is reachable.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import pathlib; from kombu import Connection; from app.core.config import settings; assert b'beat' in pathlib.Path('/proc/1/cmdline').read_bytes(); Connection(settings.redis_url).ensure_connection(max_retries=1, timeout=5)"]
+      interval: 30s
+      timeout: 15s
+      retries: 3
+      start_period: 20s
     depends_on:
       postgres:
         condition: service_healthy
