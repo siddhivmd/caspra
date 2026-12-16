@@ -56,6 +56,9 @@ class Settings(BaseSettings):
     # mock game readers; it must stay off for any real deployment.
     arcade_simulator_enabled: bool = False
     arcade_timezone: str = "Asia/Kolkata"
+    # A second tap of the same band at the same game within this window is ignored
+    # instead of charging again (stops accidental double taps). 0 turns it off.
+    arcade_play_cooldown_seconds: int = Field(5, ge=0, le=300)
 
     cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:3000"])
 

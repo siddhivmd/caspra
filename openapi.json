@@ -15025,7 +15025,8 @@
           "card_unknown",
           "card_unassigned",
           "game_disabled",
-          "reader_offline"
+          "reader_offline",
+          "duplicate_scan"
         ],
         "title": "DeclineReason"
       },

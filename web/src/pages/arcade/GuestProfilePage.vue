@@ -90,6 +90,7 @@ const REASONS: Record<string, string> = {
   card_unknown: "Unknown band",
   game_disabled: "Game off",
   reader_offline: "Reader offline",
+  duplicate_scan: "Double tap ignored",
   card_unassigned: "Band not linked",
 };
 </script>

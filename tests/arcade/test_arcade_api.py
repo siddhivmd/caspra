@@ -253,6 +253,30 @@ class TestSimulatedPlay:
         feed = await client.get(f"{BASE}/plays", headers=auth_headers_admin)
         assert feed.json()["items"][0]["id"] == result["id"]
 
+    async def test_double_tap_within_cooldown_is_not_charged_twice(
+        self, client, auth_headers_admin, monkeypatch
+    ):
+        monkeypatch.setattr(settings, "arcade_play_cooldown_seconds", 5)
+        game = await _game(client, auth_headers_admin, price_minor=5_000)
+        other = await _game(client, auth_headers_admin, name="Hoop Shot", price_minor=5_000)
+        guest = await _guest(client, auth_headers_admin)
+        await _recharge(client, auth_headers_admin, guest["customer_id"], amount_minor=20_000)
+        uid = guest["wristband"]["uid"]
+
+        assert (await _play(client, auth_headers_admin, game["id"], uid))["status"] == "started"
+        again = await _play(client, auth_headers_admin, game["id"], uid)
+        assert again["status"] == "declined"
+        assert again["decline_reason"] == "duplicate_scan"
+        assert again["transaction_id"] is None
+        assert again["balance_after_minor"] == 15_000  # charged once
+
+        # Another game is a separate play, and once the window has passed the same game plays.
+        assert (await _play(client, auth_headers_admin, other["id"], uid))["status"] == "started"
+        monkeypatch.setattr(settings, "arcade_play_cooldown_seconds", 0)
+        replay = await _play(client, auth_headers_admin, game["id"], uid)
+        assert replay["status"] == "started"
+        assert replay["balance_after_minor"] == 5_000
+
     async def test_low_balance_is_declined_without_charging(self, client, auth_headers_admin):
         game = await _game(client, auth_headers_admin)
         guest = await _guest(client, auth_headers_admin)
@@ -364,7 +388,10 @@ class TestTenantIsolationAndRbac:
 
 
 class TestReports:
-    async def test_dashboard_sales_and_csv_reflect_activity(self, client, auth_headers_admin):
+    async def test_dashboard_sales_and_csv_reflect_activity(
+        self, client, auth_headers_admin, monkeypatch
+    ):
+        monkeypatch.setattr(settings, "arcade_play_cooldown_seconds", 0)  # two plays in a row
         game = await _game(client, auth_headers_admin)
         guest = await _guest(client, auth_headers_admin)
         await _recharge(client, auth_headers_admin, guest["customer_id"], "cash")

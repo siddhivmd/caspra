@@ -43,6 +43,7 @@ class DeclineReason(enum.StrEnum):
     CARD_UNASSIGNED = "card_unassigned"
     GAME_DISABLED = "game_disabled"
     READER_OFFLINE = "reader_offline"
+    DUPLICATE_SCAN = "duplicate_scan"
 
 
 class PaymentMethod(enum.StrEnum):

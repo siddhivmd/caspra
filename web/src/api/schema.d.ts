@@ -3946,7 +3946,7 @@ export interface components {
          * DeclineReason
          * @enum {string}
          */
-        DeclineReason: "insufficient_funds" | "card_blocked" | "card_unknown" | "card_unassigned" | "game_disabled" | "reader_offline";
+        DeclineReason: "insufficient_funds" | "card_blocked" | "card_unknown" | "card_unassigned" | "game_disabled" | "reader_offline" | "duplicate_scan";
         /** DeviceCaptureRequest */
         DeviceCaptureRequest: {
             /**

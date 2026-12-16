@@ -79,6 +79,7 @@ DECLINE_MESSAGES: dict[DeclineReason, str] = {
     DeclineReason.CARD_UNASSIGNED: "Wristband is not linked to a guest",
     DeclineReason.GAME_DISABLED: "This game is switched off",
     DeclineReason.READER_OFFLINE: "Game reader is offline",
+    DeclineReason.DUPLICATE_SCAN: "Already started, wait a few seconds before tapping again",
 }
 
 
@@ -914,6 +915,8 @@ class ArcadeService:
             reason = DeclineReason.CARD_UNKNOWN
         elif device is None or device.status != DeviceStatus.ACTIVE.value:
             reason = DeclineReason.READER_OFFLINE
+        elif await self._played_recently(db, tenant_id, game.id, card_uid):
+            reason = DeclineReason.DUPLICATE_SCAN
         else:
             # End the read transaction before re-entering the app for the device call.
             await db.commit()
@@ -980,6 +983,27 @@ class ArcadeService:
         out = (await self._play_outs(db, tenant_id, [play]))[0]
         message = "Game started, enjoy!" if reason is None else DECLINE_MESSAGES[reason]
         return PlayResultOut(**out.model_dump(), message=message)
+
+    async def _played_recently(
+        self, db: AsyncSession, tenant_id: UUID, game_id: UUID, card_uid: str
+    ) -> bool:
+        """True if this band started this game within the double-tap cooldown."""
+        cooldown = settings.arcade_play_cooldown_seconds
+        if cooldown <= 0:
+            return False
+        since = datetime.now(UTC) - timedelta(seconds=cooldown)
+        recent = await db.scalar(
+            select(ArcadeGamePlay.id)
+            .where(
+                ArcadeGamePlay.tenant_id == tenant_id,
+                ArcadeGamePlay.game_id == game_id,
+                ArcadeGamePlay.card_uid == card_uid,
+                ArcadeGamePlay.status == PlayStatus.STARTED.value,
+                ArcadeGamePlay.created_at >= since,
+            )
+            .limit(1)
+        )
+        return recent is not None
 
     async def refund_play(
         self, db: AsyncSession, tenant_id: UUID, play_id: UUID, payload: PlayRefundRequest
