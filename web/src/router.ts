@@ -21,6 +21,11 @@ export const router = createRouter({
           },
         },
         {
+          path: "arcade",
+          component: () => import("./pages/arcade/DashboardPage.vue"),
+          meta: { permission: "reports:read" },
+        },
+        {
           path: "arcade/counter",
           component: () => import("./pages/arcade/CounterPage.vue"),
           meta: { permission: "arcade:pos" },

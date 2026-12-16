@@ -13,6 +13,7 @@ import {
   RiMenuLine,
   RiNotificationLine,
   RiRfidLine,
+  RiLineChartLine,
   RiPriceTag3Line,
   RiSettings3Line,
   RiStore2Line,
@@ -34,6 +35,7 @@ type NavItem = { to: string; label: string; icon: Component; permission?: string
 
 // Arcade screens first; Caspra's platform screens follow for the owner.
 const arcadeNavigation: NavItem[] = [
+  { to: "/arcade", label: "Dashboard", icon: RiLineChartLine, permission: "reports:read" },
   { to: "/arcade/counter", label: "Counter", icon: RiStore2Line, permission: "arcade:pos" },
   { to: "/arcade/floor", label: "Game floor", icon: RiGamepadLine, permission: "arcade:play" },
   { to: "/arcade/guests", label: "Guests", icon: RiUserHeartLine, permission: "arcade:pos" },
