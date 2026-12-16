@@ -36,6 +36,7 @@ from app.arcade.schemas import (
     PackOut,
     PackUpdate,
     PlayOut,
+    PlayRefundRequest,
     PlayRequest,
     PlayResultOut,
     ReaderTopupRequest,
@@ -979,6 +980,52 @@ class ArcadeService:
         out = (await self._play_outs(db, tenant_id, [play]))[0]
         message = "Game started, enjoy!" if reason is None else DECLINE_MESSAGES[reason]
         return PlayResultOut(**out.model_dump(), message=message)
+
+    async def refund_play(
+        self, db: AsyncSession, tenant_id: UUID, play_id: UUID, payload: PlayRefundRequest
+    ) -> PlayOut:
+        """Credit a started play back to the guest (e.g. the machine did not start).
+
+        Uses the ledger's compensating refund; the play is then reported as refunded,
+        so it no longer counts as game revenue.
+        """
+        play = await db.get(ArcadeGamePlay, play_id)
+        if play is None or play.tenant_id != tenant_id:
+            raise NotFoundError("Play", str(play_id))
+        if play.status != PlayStatus.STARTED.value or play.transaction_id is None:
+            raise ConflictError("Only a started play can be refunded")
+        await self._ledger.refund(
+            db,
+            tenant_id,
+            play.transaction_id,
+            uuid5(NAMESPACE_URL, f"arcade-play-refund:{play.id}"),
+            None,
+            f"Play refund: {payload.reason}",
+        )
+        play.status = PlayStatus.REFUNDED.value
+        await db.commit()
+        return (await self._play_outs(db, tenant_id, [play]))[0]
+
+    async def set_band_blocked(
+        self, db: AsyncSession, tenant_id: UUID, customer_id: UUID, *, blocked: bool
+    ) -> GuestDetailOut:
+        """Block the guest's active band (lost, misuse) or unblock their latest band."""
+        await self._get_customer(db, tenant_id, customer_id)
+        cards = (await self._cards_by_customer(db, tenant_id, [customer_id])).get(customer_id, [])
+        if blocked:
+            target = next((c for c in cards if c.status == CardStatus.ACTIVE.value), None)
+            if target is None:
+                raise ConflictError("This guest has no active wristband to block")
+            target.status = CardStatus.BLOCKED.value
+        else:
+            if any(c.status == CardStatus.ACTIVE.value for c in cards):
+                raise ConflictError("This guest already has an active wristband")
+            target = next((c for c in cards if c.status == CardStatus.BLOCKED.value), None)
+            if target is None:
+                raise ConflictError("This guest has no blocked wristband to unblock")
+            target.status = CardStatus.ACTIVE.value
+        await db.commit()
+        return await self.get_guest(db, tenant_id, customer_id)
 
     async def list_plays(
         self,

@@ -460,3 +460,56 @@ class TestReaderTopup:
         cash = await _recharge(client, auth_headers_admin, guest["customer_id"], method="cash")
         resp = await client.post(f"{BASE}/simulate/topup/{cash['id']}/cancel", headers=floor)
         assert resp.status_code == 409
+
+
+class TestBandControlAndRefunds:
+    async def test_blocked_band_is_refused_until_unblocked(self, client, auth_headers_admin):
+        game = await _game(client, auth_headers_admin)
+        guest = await _guest(client, auth_headers_admin)
+        await _recharge(client, auth_headers_admin, guest["customer_id"])
+        uid, cid = guest["wristband"]["uid"], guest["customer_id"]
+
+        blocked = await client.post(
+            f"{BASE}/guests/{cid}/wristband/block", headers=auth_headers_admin
+        )
+        assert blocked.status_code == 200, blocked.text
+        assert blocked.json()["wristband"]["status"] == "blocked"
+        declined = await _play(client, auth_headers_admin, game["id"], uid)
+        assert declined["decline_reason"] == "card_blocked"
+        again = await client.post(
+            f"{BASE}/guests/{cid}/wristband/block", headers=auth_headers_admin
+        )
+        assert again.status_code == 409
+
+        unblocked = await client.post(
+            f"{BASE}/guests/{cid}/wristband/unblock", headers=auth_headers_admin
+        )
+        assert unblocked.json()["wristband"]["status"] == "active"
+        assert (await _play(client, auth_headers_admin, game["id"], uid))["status"] == "started"
+
+    async def test_refunded_play_restores_balance_and_leaves_reports(
+        self, client, db_engine, seeded_admin, auth_headers_admin
+    ):
+        game = await _game(client, auth_headers_admin, price_minor=8_000)
+        guest = await _guest(client, auth_headers_admin)
+        await _recharge(client, auth_headers_admin, guest["customer_id"])
+        played = await _play(client, auth_headers_admin, game["id"], guest["wristband"]["uid"])
+        assert played["balance_after_minor"] == 42_000
+
+        floor = await _staff_headers(db_engine, seeded_admin["tenant_id"], ["arcade:play"])
+        url = f"{BASE}/plays/{played['id']}/refund"
+        body = {"reason": "Machine did not start"}
+        assert (await client.post(url, json=body, headers=floor)).status_code == 403
+
+        refunded = await client.post(url, json=body, headers=auth_headers_admin)
+        assert refunded.status_code == 200, refunded.text
+        assert refunded.json()["status"] == "refunded"
+        detail = await client.get(
+            f"{BASE}/guests/{guest['customer_id']}", headers=auth_headers_admin
+        )
+        assert detail.json()["balance_minor"] == 50_000
+        assert (await client.post(url, json=body, headers=auth_headers_admin)).status_code == 409
+
+        sales = await client.get(f"{BASE}/reports/sales", headers=auth_headers_admin)
+        assert sales.json()["total_plays"] == 0
+        assert sales.json()["total_play_value_minor"] == 0

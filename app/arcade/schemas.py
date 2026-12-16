@@ -230,6 +230,12 @@ class PlayRequest(BaseModel):
     card_uid: str = Field(..., min_length=1, max_length=120)
 
 
+class PlayRefundRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    reason: str = Field(..., min_length=3, max_length=200)
+
+
 class PlayOut(BaseModel):
     id: UUID
     game_id: UUID

@@ -25,6 +25,8 @@ from app.arcade.schemas import (
     PackOut,
     PackUpdate,
     PlayListOut,
+    PlayOut,
+    PlayRefundRequest,
     PlayRequest,
     PlayResultOut,
     ReaderTopupRequest,
@@ -132,6 +134,17 @@ async def issue_wristband(
     return await ArcadeService().issue_wristband(db, user.tenant_id, customer_id, payload)
 
 
+@router.post("/guests/{customer_id}/wristband/block", response_model=GuestDetailOut)
+async def block_wristband(customer_id: UUID, db: Db, user: PosStaff) -> GuestDetailOut:
+    """Block the guest's active band; it is refused at every game until unblocked."""
+    return await ArcadeService().set_band_blocked(db, user.tenant_id, customer_id, blocked=True)
+
+
+@router.post("/guests/{customer_id}/wristband/unblock", response_model=GuestDetailOut)
+async def unblock_wristband(customer_id: UUID, db: Db, user: PosStaff) -> GuestDetailOut:
+    return await ArcadeService().set_band_blocked(db, user.tenant_id, customer_id, blocked=False)
+
+
 # ---------- Recharges ----------
 
 
@@ -220,6 +233,12 @@ async def list_plays(
         db, user.tenant_id, limit=limit, since=since, game_id=game_id, customer_id=customer_id
     )
     return PlayListOut(items=items)
+
+
+@router.post("/plays/{play_id}/refund", response_model=PlayOut)
+async def refund_play(play_id: UUID, payload: PlayRefundRequest, db: Db, user: PosStaff) -> PlayOut:
+    """Credit a play back to the guest's balance through a ledger refund."""
+    return await ArcadeService().refund_play(db, user.tenant_id, play_id, payload)
 
 
 # ---------- Reports ----------

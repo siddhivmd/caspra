@@ -33,6 +33,7 @@ class GameCategory(enum.StrEnum):
 class PlayStatus(enum.StrEnum):
     STARTED = "started"
     DECLINED = "declined"
+    REFUNDED = "refunded"  # started, then credited back at the counter
 
 
 class DeclineReason(enum.StrEnum):

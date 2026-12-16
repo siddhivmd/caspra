@@ -5543,6 +5543,103 @@
         }
       }
     },
+    "/admin/api/v1/arcade/guests/{customer_id}/wristband/block": {
+      "post": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "Block Wristband",
+        "description": "Block the guest's active band; it is refused at every game until unblocked.",
+        "operationId": "block_wristband_admin_api_v1_arcade_guests__customer_id__wristband_block_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "customer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Customer Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuestDetailOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/api/v1/arcade/guests/{customer_id}/wristband/unblock": {
+      "post": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "Unblock Wristband",
+        "operationId": "unblock_wristband_admin_api_v1_arcade_guests__customer_id__wristband_unblock_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "customer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Customer Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuestDetailOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/admin/api/v1/arcade/recharges": {
       "get": {
         "tags": [
@@ -6075,6 +6172,65 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PlayListOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/api/v1/arcade/plays/{play_id}/refund": {
+      "post": {
+        "tags": [
+          "admin-arcade"
+        ],
+        "summary": "Refund Play",
+        "description": "Credit a play back to the guest's balance through a ledger refund.",
+        "operationId": "refund_play_admin_api_v1_arcade_plays__play_id__refund_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "play_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Play Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlayRefundRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayOut"
                 }
               }
             }
@@ -19778,6 +19934,22 @@
         ],
         "title": "PlayOut"
       },
+      "PlayRefundRequest": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "title": "PlayRefundRequest"
+      },
       "PlayRequest": {
         "properties": {
           "game_id": {
@@ -19937,7 +20109,8 @@
         "type": "string",
         "enum": [
           "started",
-          "declined"
+          "declined",
+          "refunded"
         ],
         "title": "PlayStatus"
       },

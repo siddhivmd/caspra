@@ -1633,6 +1633,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/api/v1/arcade/guests/{customer_id}/wristband/block": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Block Wristband
+         * @description Block the guest's active band; it is refused at every game until unblocked.
+         */
+        post: operations["block_wristband_admin_api_v1_arcade_guests__customer_id__wristband_block_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/api/v1/arcade/guests/{customer_id}/wristband/unblock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Unblock Wristband */
+        post: operations["unblock_wristband_admin_api_v1_arcade_guests__customer_id__wristband_unblock_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/api/v1/arcade/recharges": {
         parameters: {
             query?: never;
@@ -1798,6 +1835,26 @@ export interface paths {
         get: operations["list_plays_admin_api_v1_arcade_plays_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/api/v1/arcade/plays/{play_id}/refund": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Refund Play
+         * @description Credit a play back to the guest's balance through a ledger refund.
+         */
+        post: operations["refund_play_admin_api_v1_arcade_plays__play_id__refund_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5783,6 +5840,11 @@ export interface components {
              */
             created_at: string;
         };
+        /** PlayRefundRequest */
+        PlayRefundRequest: {
+            /** Reason */
+            reason: string;
+        };
         /** PlayRequest */
         PlayRequest: {
             /**
@@ -5839,7 +5901,7 @@ export interface components {
          * PlayStatus
          * @enum {string}
          */
-        PlayStatus: "started" | "declined";
+        PlayStatus: "started" | "declined" | "refunded";
         /** ProductCategoryOut */
         ProductCategoryOut: {
             /**
@@ -10435,6 +10497,68 @@ export interface operations {
             };
         };
     };
+    block_wristband_admin_api_v1_arcade_guests__customer_id__wristband_block_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                customer_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GuestDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    unblock_wristband_admin_api_v1_arcade_guests__customer_id__wristband_unblock_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                customer_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GuestDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_recharges_admin_api_v1_arcade_recharges_get: {
         parameters: {
             query?: {
@@ -10742,6 +10866,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PlayListOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    refund_play_admin_api_v1_arcade_plays__play_id__refund_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                play_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlayRefundRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlayOut"];
                 };
             };
             /** @description Validation Error */
