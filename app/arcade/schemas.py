@@ -1,10 +1,11 @@
 # app/arcade/schemas.py
 
 from datetime import date, datetime
+import re
 from typing import Self
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from app.arcade.models import (
     DeclineReason,
@@ -105,6 +106,31 @@ class WristbandOut(BaseModel):
     issued_at: datetime
 
 
+DEFAULT_COUNTRY_CODE = "91"  # India: bare 10-digit mobile numbers get +91
+
+
+def normalize_phone(value: str) -> str:
+    """One stored format per number, so duplicates are caught however it was typed.
+
+    "98765 43210", "098765-43210", "919876543210" and "+91 98765 43210" all become
+    "+919876543210". Numbers with another country code keep it.
+    """
+    digits = re.sub(r"\D", "", value)
+    if value.strip().startswith("+"):
+        normalized = f"+{digits}"
+    elif len(digits) == 10:
+        normalized = f"+{DEFAULT_COUNTRY_CODE}{digits}"
+    elif len(digits) == 11 and digits.startswith("0"):
+        normalized = f"+{DEFAULT_COUNTRY_CODE}{digits[1:]}"
+    elif len(digits) == 12 and digits.startswith(DEFAULT_COUNTRY_CODE):
+        normalized = f"+{digits}"
+    else:
+        raise ValueError("Enter a 10-digit mobile number, or start with + and the country code")
+    if not 8 <= len(digits) <= 15:
+        raise ValueError("Enter a valid mobile number")
+    return normalized
+
+
 class GuestCreate(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -115,6 +141,11 @@ class GuestCreate(BaseModel):
     notes: str | None = Field(None, max_length=500)
     issue_wristband: bool = True
 
+    @field_validator("phone")
+    @classmethod
+    def _phone(cls, value: str) -> str:
+        return normalize_phone(value)
+
 
 class GuestUpdate(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -124,6 +155,11 @@ class GuestUpdate(BaseModel):
     email: str | None = Field(None, max_length=320)
     child_name: str | None = Field(None, max_length=120)
     notes: str | None = Field(None, max_length=500)
+
+    @field_validator("phone")
+    @classmethod
+    def _phone(cls, value: str | None) -> str | None:
+        return normalize_phone(value) if value is not None else None
 
 
 class WristbandIssueRequest(BaseModel):

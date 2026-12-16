@@ -1,6 +1,7 @@
 # tests/arcade/test_arcade_api.py
 """Arcade layer: games, guests, recharges, the mock reader simulator, RBAC, reports."""
 
+import re
 from uuid import UUID
 
 import pytest
@@ -111,12 +112,16 @@ class TestGamesAndGuests:
         assert guest["balance_minor"] == 0
         assert guest["wristband"]["uid"].startswith("AOS-")
 
-        dup = await client.post(
-            f"{BASE}/guests",
-            json={"full_name": "Someone Else", "phone": "9876500001"},
-            headers=auth_headers_admin,
-        )
-        assert dup.status_code == 409
+        assert guest["phone"] == "+919876500001"  # stored in one normalized format
+
+        # The same number typed any other way is still a duplicate.
+        for typed in ("9876500001", "+91 98765 00001", "098765-00001", "919876500001"):
+            dup = await client.post(
+                f"{BASE}/guests",
+                json={"full_name": "Someone Else", "phone": typed},
+                headers=auth_headers_admin,
+            )
+            assert dup.status_code == 409, typed
 
         found = await client.get(
             f"{BASE}/guests", params={"q": "aarav"}, headers=auth_headers_admin
@@ -143,6 +148,26 @@ class TestGamesAndGuests:
         statuses = {band["uid"]: band["status"] for band in detail["wristbands"]}
         assert statuses[old_uid] == "lost"
 
+    async def test_phone_rules_on_create_and_edit(self, client, auth_headers_admin):
+        bad = await client.post(
+            f"{BASE}/guests",
+            json={"full_name": "Short Number", "phone": "12345678"},
+            headers=auth_headers_admin,
+        )
+        assert bad.status_code == 422
+
+        first = await _guest(client, auth_headers_admin, phone="9876500011")
+        second = await _guest(client, auth_headers_admin, phone="+44 7700 900123")
+        assert second["phone"] == "+447700900123"
+
+        url = f"{BASE}/guests/{second['customer_id']}"
+        taken = await client.patch(url, json={"phone": "98765 00011"}, headers=auth_headers_admin)
+        assert taken.status_code == 409
+        # Saving a guest with their own number is not a clash.
+        own = f"{BASE}/guests/{first['customer_id']}"
+        same = await client.patch(own, json={"phone": "9876500011"}, headers=auth_headers_admin)
+        assert same.status_code == 200, same.text
+
 
 class TestRecharges:
     async def test_pack_recharge_books_paid_and_bonus_separately(
@@ -161,7 +186,7 @@ class TestRecharges:
         assert receipt["status"] == "paid"
         assert receipt["total_credit_minor"] == 57_500
         assert receipt["balance_after_minor"] == 57_500
-        assert receipt["receipt_no"].startswith("R")
+        assert re.fullmatch(r"R\d{6}-[0-9A-F]{8}", receipt["receipt_no"])
 
         wallet = await db_session.get(Wallet, UUID(guest["wallet_id"]))
         assert wallet.balance_minor == 57_500

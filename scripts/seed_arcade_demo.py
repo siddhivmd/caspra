@@ -235,6 +235,7 @@ class Seeder:
     guests: list[Guest] = field(default_factory=list)
     used_uids: set[str] = field(default_factory=set)
     used_phones: set[str] = field(default_factory=set)
+    used_receipts: set[str] = field(default_factory=set)
     # Rows are added layer by layer so foreign keys always point at flushed parents.
     customers: list[Customer] = field(default_factory=list)
     holders: list[object] = field(default_factory=list)
@@ -385,7 +386,11 @@ class Seeder:
         method = self.rng.choices(
             [m for m, _ in PAYMENT_WEIGHTS], weights=[w for _, w in PAYMENT_WEIGHTS]
         )[0]
-        receipt = f"R{at.astimezone(VENUE_TZ):%y%m%d}-{self.rng.getrandbits(16):04X}"
+        while True:
+            receipt = f"R{at.astimezone(VENUE_TZ):%y%m%d}-{self.rng.getrandbits(32):08X}"
+            if receipt not in self.used_receipts:
+                self.used_receipts.add(receipt)
+                break
         paid_txn = self._txn(
             guest, "credit", paid, at, f"Recharge {receipt} ({method.upper()})", self.cash
         )

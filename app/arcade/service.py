@@ -108,7 +108,8 @@ def new_wristband_uid() -> str:
 
 
 def _receipt_no() -> str:
-    return f"R{venue_today():%y%m%d}-{secrets.token_hex(2).upper()}"
+    # 8 hex characters: about 4 billion per day, and create_recharge still checks for a clash.
+    return f"R{venue_today():%y%m%d}-{secrets.token_hex(4).upper()}"
 
 
 def _wristband_out(card: Card) -> WristbandOut:
@@ -385,22 +386,26 @@ class ArcadeService:
             created_at=customer.created_at,
         )
 
-    async def create_guest(
-        self, db: AsyncSession, tenant_id: UUID, payload: GuestCreate
-    ) -> GuestDetailOut:
-        duplicate = (
-            await db.execute(
-                select(Customer.id).where(
-                    Customer.tenant_id == tenant_id,
-                    Customer.phone == payload.phone,
-                    Customer.status == CustomerStatus.ACTIVE.value,
-                )
-            )
-        ).first()
-        if duplicate is not None:
+    async def _ensure_phone_free(
+        self, db: AsyncSession, tenant_id: UUID, phone: str, *, exclude: UUID | None = None
+    ) -> None:
+        """Refuse a phone number another active guest already uses (stored normalized)."""
+        stmt = select(Customer.id).where(
+            Customer.tenant_id == tenant_id,
+            Customer.phone == phone,
+            Customer.status == CustomerStatus.ACTIVE.value,
+        )
+        if exclude is not None:
+            stmt = stmt.where(Customer.id != exclude)
+        if (await db.execute(stmt.limit(1))).first() is not None:
             raise ConflictError(
                 "A guest with this phone number already exists", code="duplicate_phone"
             )
+
+    async def create_guest(
+        self, db: AsyncSession, tenant_id: UUID, payload: GuestCreate
+    ) -> GuestDetailOut:
+        await self._ensure_phone_free(db, tenant_id, payload.phone)
         currency = await self.tenant_currency(db, tenant_id)
         customer = Customer(
             tenant_id=tenant_id,
@@ -546,6 +551,8 @@ class ArcadeService:
     ) -> GuestDetailOut:
         customer = await self._get_customer(db, tenant_id, customer_id)
         changes = payload.model_dump(exclude_unset=True)
+        if changes.get("phone"):
+            await self._ensure_phone_free(db, tenant_id, changes["phone"], exclude=customer.id)
         for field in ("full_name", "phone", "email"):
             if field in changes:
                 setattr(customer, field, changes[field])
@@ -616,7 +623,7 @@ class ArcadeService:
         is_upi = payload.payment_method == PaymentMethod.UPI
         recharge = ArcadeRecharge(
             tenant_id=tenant_id,
-            receipt_no=_receipt_no(),
+            receipt_no=await self._unique_receipt_no(db, tenant_id),
             customer_id=customer.id,
             wallet_id=wallet.id,
             card_id=band.id if band else None,
@@ -634,6 +641,19 @@ class ArcadeService:
         if not is_upi:
             await self._settle(db, recharge)
         return await self.get_recharge(db, tenant_id, recharge.id)
+
+    async def _unique_receipt_no(self, db: AsyncSession, tenant_id: UUID) -> str:
+        for _ in range(5):
+            receipt_no = _receipt_no()
+            clash = await db.execute(
+                select(ArcadeRecharge.id).where(
+                    ArcadeRecharge.tenant_id == tenant_id,
+                    ArcadeRecharge.receipt_no == receipt_no,
+                )
+            )
+            if clash.first() is None:
+                return receipt_no
+        raise ConflictError("Could not allocate a unique receipt number; try again")
 
     async def reader_topup_mock(
         self, db: AsyncSession, tenant_id: UUID, staff: User, payload: ReaderTopupRequest
