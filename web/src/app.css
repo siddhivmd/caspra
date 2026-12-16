@@ -68,3 +68,38 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Printing: only the job rendered by PrintHost goes to paper. */
+@media screen {
+  #print-root {
+    display: none;
+  }
+}
+
+@media print {
+  @page {
+    margin: 8mm;
+  }
+
+  body > *:not(#print-root) {
+    display: none !important;
+  }
+
+  #print-root {
+    display: block;
+  }
+
+  .print-wristband .wristband {
+    width: 250mm;
+    max-width: none;
+    height: 25mm;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .print-receipt .receipt {
+    width: 72mm;
+    max-width: none;
+    margin: 0;
+  }
+}

@@ -13,6 +13,7 @@ import {
   RiNotificationLine,
   RiRfidLine,
   RiSettings3Line,
+  RiStore2Line,
   RiWallet3Line,
   RiWebhookLine,
   RiWifiOffLine,
@@ -29,7 +30,9 @@ import IconButton from "./IconButton.vue";
 type NavItem = { to: string; label: string; icon: Component; permission?: string };
 
 // Arcade screens first; Caspra's platform screens follow for the owner.
-const arcadeNavigation: NavItem[] = [];
+const arcadeNavigation: NavItem[] = [
+  { to: "/arcade/counter", label: "Counter", icon: RiStore2Line, permission: "arcade:pos" },
+];
 
 const platformNavigation: NavItem[] = [
   {

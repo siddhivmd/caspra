@@ -79,3 +79,10 @@ export const CATEGORY_LABELS: Record<string, string> = {
   vr: "VR",
   classic: "Classic",
 };
+
+/** "+917015688459" -> "+91 70156 88459"; other formats pass through unchanged. */
+export function phone(value: string | null | undefined) {
+  if (!value) return "-";
+  const match = /^\+91(\d{5})(\d{5})$/.exec(value);
+  return match ? `+91 ${match[1]} ${match[2]}` : value;
+}

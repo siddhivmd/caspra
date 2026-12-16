@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { RiLoader4Line } from "@remixicon/vue";
 
+import PrintHost from "./arcade/PrintHost.vue";
 import { useAuth } from "./auth/useAuth";
 import { brand } from "./brand";
 import LoginPage from "./pages/LoginPage.vue";
@@ -21,4 +22,5 @@ const { loading, user } = useAuth();
   </div>
   <LoginPage v-else-if="!user" />
   <RouterView v-else />
+  <PrintHost />
 </template>
