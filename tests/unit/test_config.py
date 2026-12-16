@@ -15,6 +15,7 @@ def production_settings(**overrides) -> Settings:
         "device_secret_encryption_key": "production-encryption-key",
         "firmware_signing_secret": "production-firmware-key",
         "device_hmac_v1_enabled": False,
+        "arcade_simulator_enabled": False,
         "cors_origins": ["https://operator.example.test"],
     }
     values.update(overrides)

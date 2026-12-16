@@ -3,6 +3,13 @@
 # Importing every model here ensures they are registered on Base.metadata so that
 # Alembic autogenerate can discover all tables.
 
+from app.arcade.models import (
+    ArcadeGame,
+    ArcadeGamePlay,
+    ArcadeGuestProfile,
+    ArcadeRecharge,
+    ArcadeRechargePack,
+)
 from app.db.session import Base
 from app.models.audit.audit_log import AuditLog
 from app.models.catalog.product import Product, ProductCategory
@@ -64,6 +71,11 @@ from app.models.tenant.webhook_delivery import WebhookDelivery
 
 __all__ = [
     "ApiKey",
+    "ArcadeGame",
+    "ArcadeGamePlay",
+    "ArcadeGuestProfile",
+    "ArcadeRecharge",
+    "ArcadeRechargePack",
     "AuditLog",
     "Base",
     "BillingSettings",

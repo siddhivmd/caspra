@@ -22,6 +22,7 @@ from app.api.admin.endpoints import (
     wallets,
     webhooks,
 )
+from app.arcade.router import router as arcade_router
 
 admin_router = APIRouter()
 admin_router.include_router(auth.router)
@@ -42,3 +43,4 @@ admin_router.include_router(audit.router)
 admin_router.include_router(webhooks.router)
 admin_router.include_router(apikeys.router)
 admin_router.include_router(notifications.router)
+admin_router.include_router(arcade_router)

@@ -52,6 +52,11 @@ class Settings(BaseSettings):
     device_previous_secret_grace_seconds: int = Field(default=86400, ge=0, le=2592000)
     firmware_signing_secret: str = Field(default="change-me-firmware-signing-secret")
 
+    # Arcade demo layer. The simulator signs Device API calls server-side on behalf of
+    # mock game readers; it must stay off for any real deployment.
+    arcade_simulator_enabled: bool = False
+    arcade_timezone: str = "Asia/Kolkata"
+
     cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:3000"])
 
     @property
@@ -100,3 +105,7 @@ def validate_runtime_settings(current: Settings = settings) -> None:
             raise RuntimeError("DEVICE_HMAC_V1_SUNSET_AT is required while HMAC v1 is enabled")
         if sunset <= now or sunset > now + timedelta(days=30):
             raise RuntimeError("HMAC v1 sunset must be within the next 30 days")
+    if current.arcade_simulator_enabled:
+        raise RuntimeError(
+            "ARCADE_SIMULATOR_ENABLED is a demo-only switch; disable it in production"
+        )

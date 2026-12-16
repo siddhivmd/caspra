@@ -17,6 +17,10 @@ class AdminPermission(enum.StrEnum):
     AUDIT_READ = "audit:read"
     SETTINGS_MANAGE = "settings:manage"
     USERS_MANAGE = "users:manage"
+    # Arcade layer (app/arcade): counter sales, floor play scans, game/pack setup.
+    ARCADE_POS = "arcade:pos"
+    ARCADE_PLAY = "arcade:play"
+    ARCADE_MANAGE = "arcade:manage"
 
 
 def all_admin_permissions() -> list[str]:
